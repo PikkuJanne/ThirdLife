@@ -6,14 +6,47 @@ which still need exact release scope.
 
 | Subject | Evidence used | Limit |
 | --- | --- | --- |
-| Security and privacy | Current privileged-route, bounded local storage and support-preview review. [Security and privacy audit](../../audits/v0.1-security-privacy.md) | The repository's private vulnerability-reporting endpoint returned disabled on 27 November 2026. The release security contact and handling promise remain unapproved. |
-| Accessibility | Earlier end-to-end keyboard and UI Automation observations plus isolated high-contrast and scaled Handover coverage. [TRACE audit](../TL-0413/report.md) · [Handover keyboard evidence](../TL-0608/backup-readiness-controls.md) | Each result applies to its recorded build, path, viewport and method. The scoped fixtures do not establish current audible output or other hardware. |
-| Resources | Single-worker and four-worker comparison, reference-machine profile, and hashed workload inputs. [Resource metrics](../TL-0112/resource-metrics.json) · [Input hashes](../TL-0112/inputs.json) · [Reference machine](../../../docs/testing/reference-machine-profile.md) | In-memory assessment fixture. The separately tested 350 ms destination delay used one worker and software rendering. File/network or cross-hardware performance is outside these samples. [Delayed destination](../TL-0702/handover-sample.md) |
-| Support and lifecycle | Protected exact support preview and interrupted publication recovery. [Support recovery](../TL-0606/reopened-support-recovery.md) · [Private MSI preflight](../TL-0704/private-msi-preflight.md) | No transfer, release signature, support commitment, or standard-user installed MSI lifecycle was observed. |
+| Security and privacy | Privileged-route, bounded local storage and support-preview review. [Security and privacy audit](../../audits/v0.1-security-privacy.md) · [Reporting status](#reporting-and-release-status) | Release support, version coverage and confidential handling remain pending. |
+| Operator accessibility | External 240 DPI keyboard, UI Automation and fractional wheel checks. Separate fixtures exercised scaled and high-contrast Handover controls. [External audit](../../audits/v0.1-accessibility.md) · [Handover keyboard evidence](../TL-0608/backup-readiness-controls.md) | Each result covers the recorded build, route and environment. Audible speech, physical display usability and wider assistive-technology coverage remain unobserved. |
+| Recipient accessibility | Native unelevated Toggle Keys read and controlled apply, independent check and reversal. [Toggle Keys evidence](../TL-0701/toggle-keys.md) | Real mutation and reversal require the exact recipient-approved native operation. |
+| Backup onboarding | Bounded destination preflight and protected sample preparation, reopening and comparison. [Sample continuity](../TL-0702/reopen-sample.md) · [Restore attribution](../TL-0702/restore-attribution-review.md) | Equal bytes leave backup pending. A native backup and an attributable restore of the exact sample remain open. |
+| Resources | Hashed assessment inputs, single-worker and four-worker working-set/time observations, and a separate 350 ms delayed-destination scenario. [Metrics and constraint summary](../../../LOW_SPEC.md#5-resource-evidence) · [Input hashes](../TL-0112/inputs.json) · [Reference machine](../../../docs/testing/reference-machine-profile.md) | In-memory assessment and injected delay. Stable peak memory, temporary storage and cache growth remain unmeasured by these scenarios. |
+| Support export | Protected exact preview, local publication, and verification after reopening. [Support recovery](../TL-0606/reopened-support-recovery.md) | The test retained the verified archive locally. Confidential forwarding and response handling require an approved route. |
+| Installer lifecycle | Private MSI 0.3.6 to 0.3.8 in the existing guest standard-user profile. A private packaged reader reopened the migrated archive after repair and removal. Exact reinstall recovered registration after canceled removal. [Private schema-22 lifecycle](../TL-0704/schema-22-private-lifecycle.md) | The installed WPF window, exact production and pilot bytes, and release admission remain open. |
 
 The candidate maintenance, contact and limitation pages remain usable
 while the release-specific decisions and observations are pending.
 [Support](../../../docs/support.md) · [Known limitations](../../../docs/known-limitations.md)
+
+## Reporting and release status
+
+On 28 November 2026, `gh repo view PikkuJanne/ThirdLife --json visibility`
+returned `PUBLIC`. The read-only query
+`gh api repos/PikkuJanne/ThirdLife/private-vulnerability-reporting --jq .enabled`
+returned `false`, confirming the 27 November observation. The query did not
+file a report or inspect any report contents. Current packages remain
+private engineering artifacts. The repository setting establishes the
+availability of that GitHub route only. It supplies no approved alternate
+route, response terms, version coverage or maintenance commitment.
+
+Before finalizing the stable wording, reconcile TL-0701's recipient
+accessibility evidence, TL-0702's File History backup and attributable restore,
+and TL-0704's exact installer and preservation results. Document the
+proposed exact version coverage, maintenance window, named confidential
+channel and report handling for the accountable decision at TL-0710.
+Stable distribution remains at TL-0710.
+Independent interface and sample preparation continues at TL-0706.
+[Task graph](../../../TASKS.yaml) · [Security guidance](../../../SECURITY.md#2-supported-reporting-path)
+
+## Workload provenance
+
+The delayed-destination run identifies source
+`e737f799e724ac60eb104db68f5250d1fb152a42`. Its
+`tests/ThirdLife.UI.Tests/M5ResourceTests.cs` Git blob has SHA-256
+`645326e4361a606ebbc553859f0b9b2ff8b9e1abc5d648f65a82738e535cc538`.
+This is the hash of the repository's LF source bytes. The TL-0112
+input manifest retains the hashes of its separately tested checkout files.
+[Handover measurement](../TL-0702/handover-sample.md) · [Assessment input hashes](../TL-0112/inputs.json)
 
 ## Verification
 

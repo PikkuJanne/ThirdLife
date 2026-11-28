@@ -105,9 +105,12 @@ TL-0606 previews and publishes the exact sanitized support ZIP. The job retains
 its digest, versions, operator and publication outcome. Unconfirmed exports
 remain explicit after reopening. [Support export evidence](artifacts/evidence/TL-0606/report.md)
 
-TL-0705 documents the exact support export and both receipt recovery
-paths. The stable supported versions and confidential reporting route remain open.
-[Support guidance](artifacts/evidence/TL-0705/claim-evidence.md#support-export-and-recovery-documentation)
+TL-0705 completed the private candidate documentation and claim index.
+Stable completion awaits recipient accessibility, backup and restore, and
+exact installer evidence from TL-0701, TL-0702 and TL-0704. Supported versions,
+maintenance and confidential reporting remain pending the release disposition.
+TL-0706 can continue the candidate interface and samples.
+[Claim evidence](artifacts/evidence/TL-0705/claim-evidence.md)
 
 TL-0607 gates Handover sign-off on the exact current evidence and verified
 outputs. Sign-off history survives reopening and becomes historical after

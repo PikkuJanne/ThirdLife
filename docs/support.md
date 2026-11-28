@@ -1,10 +1,10 @@
 # ThirdLife Setup Core support
 
-ThirdLife Setup Core is in active development. The current packages are
-private engineering artifacts. Supported versions, the release maintenance
-window and the approved recipient contact are still open. See the recorded
-release status before providing a package to anyone.
-[Release interface](../RELEASE_INTERFACE.md)
+ThirdLife Setup Core is in active development. Current packages are private
+engineering artifacts. Stable version coverage, the maintenance window and
+an approved recipient contact are pending the stable-release decision.
+Use the release interface to check the package's status before sharing it.
+[Release interface](../RELEASE_INTERFACE.md) · [Known limitations](known-limitations.md)
 
 ## When to stop work
 
@@ -42,6 +42,15 @@ An inaccessible, missing or changed copy keeps the export unconfirmed.
 Keep any related copy in local custody while its result is unconfirmed.
 [Verified recovery](../artifacts/evidence/TL-0606/reopened-support-recovery.md)
 
-Security reports require a private route. The exposure record must name
-the recipient contact and allowed transfer channel before partner use.
-[Security reporting](../SECURITY.md#2-supported-reporting-path) · [Data preservation](uninstall-and-data-preservation.md)
+## Contact and reporting
+
+For an authorized pilot, use the contact and transfer channel in the
+pilot exposure record. For a suspected vulnerability, keep the report
+private and follow the security reporting guidance. ThirdLife saves the
+archive locally. The workshop controls who receives a copy and keeps it
+in local custody until a permitted channel is available.
+[Security reporting](../SECURITY.md#2-supported-reporting-path) · [Pilot incident procedure](pilot/support-and-incident.md) · [Data preservation](uninstall-and-data-preservation.md)
+
+The resource evidence lists the reference machine, hashed assessment
+workload, and simulated destination delay alongside their measured results.
+[Measured resource behavior](../LOW_SPEC.md#5-resource-evidence)

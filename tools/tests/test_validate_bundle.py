@@ -3996,6 +3996,22 @@ class SingleGuestContinuationTests(unittest.TestCase):
             )
         ))
 
+    def test_pending_stable_claims_allow_candidate_interface_preparation(self) -> None:
+        self.tasks["TL-0703"]["status"] = "done"
+        for task_id in ("TL-0704", "TL-0705"):
+            self.tasks[task_id]["status"] = "blocked"
+
+        self.assertIn("TL-0706", validate_bundle.select_engineering_tasks(self.tasks))
+        interface = self.tasks["TL-0706"]
+        pending = validate_bundle.unmet_prerequisites(
+            self.tasks, interface, "release_prerequisites",
+        )
+        self.assertEqual({entry["task"] for entry in pending}, {"TL-0704", "TL-0705"})
+        interface["status"] = "done"
+        validation = validate_bundle.Validation()
+        validate_bundle.validate_prerequisites(validation, self.tasks)
+        self.assertIn("TL-0706: done requires satisfied release_prerequisites", validation.errors)
+
     def test_implemented_update_code_does_not_substitute_for_native_evidence(self) -> None:
         gate = self.tasks["TL-0511"]
         for prerequisite in gate["execution_prerequisites"]:

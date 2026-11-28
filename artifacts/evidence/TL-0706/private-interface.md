@@ -44,4 +44,19 @@ payload, observer output and fixture folders remain outside deliverables.
 Clean Full and focused application verification on the same source
 are recorded with the resume implementation. The installed MSI
 lifecycle, stable signing, freeze and exposure remain separate.
-[Resume verification](../TL-0702/reopen-sample.md) · [Guest MSI preflight](../TL-0704/private-msi-preflight.md)
+[Resume verification](../TL-0702/reopen-sample.md) · [Guest MSI lifecycle](../TL-0704/schema-22-private-lifecycle.md)
+
+## Sample manifest recheck
+
+On 28 November 2026, the active Windows 11 native x64 host checked the
+eight tracked private samples at `ed83edec54cbcc6da32b77fa5027e9f80647cafe`.
+An inline Python check using `pathlib`, `hashlib`, `zipfile` and Git
+matched all SHA-256 digests and byte counts, 57,214 bytes total, in
+0.381 s. The synthetic support ZIP contained two files and four
+allowlisted typed observations. The internal payload digest and ZIP
+integrity checks passed. The three Job Seeker configuration files matched
+the pinned historical source and the current checkout byte for byte.
+The samples still describe private engineering fixtures. Exact stable
+installed launch and black-box plan, journal and verification samples
+remain part of release qualification.
+[Sample manifest](sample-manifest.json)

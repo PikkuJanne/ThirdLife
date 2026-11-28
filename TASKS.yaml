@@ -8345,7 +8345,7 @@ tasks:
   workstream: quality
   kind: docs
   priority: P0
-  status: ready
+  status: blocked
   size: L
   executor: codex
   environment: windows
@@ -8408,7 +8408,12 @@ tasks:
     reference: artifacts/evidence/TL-0705/claim-evidence.md#support-export-and-recovery-documentation, c40c68c1758bcd97e9359c6fa3530b4dee19ee46
     limitation: Current private support guidance. Exact stable version coverage and the accountable confidential support route remain pending.
   notes:
+  - The private candidate documentation and claim index are complete at engineering scope.
   - TL-0710 carries actual accountable support, release, security/privacy, and accessibility scope decisions.
+  blocked_reason: Reopen stable documentation when TL-0701 records recipient accessibility, TL-0702 records native backup
+    and attributable restore, and TL-0704 records the exact stable installer lifecycle and data preservation. Finish the draft
+    with the candidate's proposed version coverage, maintenance window, named confidential channel and handling procedure
+    for the accountable TL-0710 decision.
   expected_test_tier: targeted
   full_test_triggers:
   - Run the full tier when this task changes a data/migration, privilege, package/update, installer/lifecycle, backup, or
@@ -8433,14 +8438,12 @@ tasks:
   workstream: portfolio
   kind: docs
   priority: P0
-  status: backlog
+  status: ready
   size: L
   executor: codex
   environment: any
   depends_on:
   - TL-0703
-  - TL-0704
-  - TL-0705
   decision_refs:
   - D-047
   - D-049
@@ -8486,13 +8489,32 @@ tasks:
     environment: Active Windows 11 native x64 host, clean private ZIP build and isolated extraction and export folders
     reference: artifacts/evidence/TL-0706/private-interface.md, c3284b46dfc94c2b30b2f129a08476b5d7e1d0b0
     limitation: Verified unpacked private build only. Installed lifecycle, frozen stable artifacts, and approved distribution remain open.
+  - summary: Rechecked the private synthetic sample manifest and archive contents against current source.
+    task: TL-0706
+    command: Inline Python SHA-256, byte-count, Git source identity, ZIP integrity and support allowlist checks
+    tier: targeted
+    result: passed
+    date: '2026-11-28'
+    duration: 0.381 s for eight tracked samples and 57,214 bytes
+    environment: Active Windows 11 native x64 host and repository Python environment
+    reference: artifacts/evidence/TL-0706/private-interface.md#sample-manifest-recheck, ed83edec54cbcc6da32b77fa5027e9f80647cafe
+    limitation: Private reference files only. Exact stable installed and black-box candidate qualification remain open.
   notes:
+  - Candidate-facing interface and sample validation can proceed with the recorded engineering evidence.
   - Stable release and portfolio acceptance occur at TL-0710.
   expected_test_tier: targeted
   full_test_triggers:
   - Run the full tier when this task changes a data/migration, privilege, package/update, installer/lifecycle, backup, or
     security boundary.
   extended_test_triggers: []
+  completion_phase: release
+  release_prerequisites:
+  - kind: task
+    task: TL-0704
+    scope: Verified installed lifecycle and data preservation for the exact release candidate.
+  - kind: task
+    task: TL-0705
+    scope: Verified stable security, accessibility, resource, support and limitation claims for the interface sheet.
 - id: TL-0707
   title: Run the Core 1.0 standalone stable-release matrix
   milestone: M7
