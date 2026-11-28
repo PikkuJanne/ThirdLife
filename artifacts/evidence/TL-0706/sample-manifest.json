@@ -30,6 +30,14 @@
       "expected": "M1 report identifies synthetic evidence and keeps device readiness unknown."
     },
     {
+      "path": "artifacts/evidence/TL-0706/controlled-workshop-report.txt",
+      "purpose": "technical workshop record with saved plan, approval, package journal and independent package verification",
+      "sha256": "8321d6b24809c5c7d1cf85136075b800665a5b637a269d157e606b05ffc1970e",
+      "bytes": 6139,
+      "expected": "The exact reopened workshop-technical-v3 report links the same plan to approval, the package journal and PackageLaunchVerified. Final profile verification and handover remain open.",
+      "provenance": "Controlled passing case of PackageSetupTests.PackagePlanUsesDurableApprovalAndReportsTheReopenedJournal at 4e78288867a59487aa19a67f30ce5d1111649785. Its normal workshop classification label is part of the output. Its job identifiers, operator code and observations are synthetic. No real package transaction occurred."
+    },
+    {
       "path": "artifacts/evidence/TL-0605/guide-assisted.html",
       "purpose": "assisted recipient guide",
       "sha256": "62e83c34c7d91fb87e722d2707f2f2e1597ad5a5ccf2317dd83b6a5a76ea8234",

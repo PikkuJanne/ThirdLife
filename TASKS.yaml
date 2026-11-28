@@ -8448,7 +8448,7 @@ tasks:
   workstream: portfolio
   kind: docs
   priority: P0
-  status: ready
+  status: blocked
   size: L
   executor: codex
   environment: any
@@ -8509,8 +8509,52 @@ tasks:
     environment: Active Windows 11 native x64 host and repository Python environment
     reference: artifacts/evidence/TL-0706/private-interface.md#sample-manifest-recheck, ed83edec54cbcc6da32b77fa5027e9f80647cafe
     limitation: Private reference files only. Exact stable installed and black-box candidate qualification remain open.
+  - summary: Captured the current technical report from the reopened synthetic package journal and verified its plan, approval and verification references.
+    task: TL-0706
+    command: Locked restore and dotnet test ThirdLife.UI.Tests with PackagePlanUsesDurableApprovalAndReportsTheReopenedJournal and a temporary report capture
+    tier: targeted
+    result: passed
+    date: '2026-11-28'
+    duration: 48.556 s for locked restore, build and seven controlled cases
+    environment: Active Windows 11 Pro 26H2 native x64 host, isolated Release checkout and synthetic providers
+    reference: artifacts/evidence/TL-0706/private-interface.md#controlled-current-workshop-record, 4e78288867a59487aa19a67f30ce5d1111649785
+    limitation: Synthetic reference output. Package dispatch and verification were exercised through controlled adapters.
+  - summary: Verified the exact private 0.3.8 ZIP through ordinary desktop launch, synthetic job reopening, report and support publication.
+    task: TL-0706
+    command: Package digest and native apphost verification, external Windows UI Automation and native folder picker, independent report and support ZIP readback
+    tier: targeted
+    result: passed
+    date: '2026-11-28'
+    duration: 2.567 s to launch, 7.736 s to opened report, 13.754 s through recorded support export on the corrected attempt
+    environment: Active Windows 11 Pro 26H2 native x64 host build 26300.9974, unelevated host token and unpacked private 0.3.8-dev ZIP
+    reference: artifacts/evidence/TL-0706/private-interface.md#private-038-packaged-desktop, 11d2b792fbaefd23ebd374e4e67d1cd2777f50d2
+    limitation: The synthetic job had no intake or native device observations. Installed window and stable release checks remain open.
+  - summary: Rechecked the expanded portable sample set and synthetic report privacy.
+    task: TL-0706
+    command: Inline Python byte counts, SHA-256, configuration member provenance, support ZIP and typed observation allowlists, and controlled report review
+    tier: targeted
+    result: passed
+    date: '2026-11-28'
+    duration: 0.319 s for nine samples and 63353 bytes
+    environment: Active Windows 11 native x64 host and repository Python environment
+    reference: artifacts/evidence/TL-0706/private-interface.md#sample-manifest-recheck, artifacts/evidence/TL-0706/sample-manifest.json
+    limitation: Portable synthetic engineering references. The native support export was retained only within the restricted local run.
+  - summary: Verified the candidate-interface checkpoint with Targeted, complete governance regression and a local link review.
+    task: TL-0706
+    command: eng/verify.ps1 -Tier Targeted for UI and Reports configuration, technical record and support checks, and Python unittest discovery for tools/tests
+    tier: targeted
+    result: passed
+    date: '2026-11-28'
+    duration: 209.031 s for Quick and 23 focused .NET cases, 353.038 s for 323 governance cases
+    environment: Isolated active Windows 11 Pro 26H2 native x64 host checkout with pinned toolchain and locked dependencies
+    reference: artifacts/evidence/TL-0706/private-interface.md#checkpoint-verification, runtime inputs at 4e78288867a59487aa19a67f30ce5d1111649785
+    limitation: The baseline keyboard timeout cleared on an isolated rerun with unchanged binaries. The private desktop observations and stable release limits are recorded separately.
+  blocked_reason: Stable interface completion needs the exact reviewed production and pilot artifact identities, a qualified
+    standard-user ThirdLife-W11 desktop and the installed lifecycle evidence in TL-0704, plus the stable claim dispositions
+    in TL-0705. Reopen when those prerequisites are available and run the documented black-box sequence on the exact candidate.
   notes:
-  - Candidate-facing interface and sample validation can proceed with the recorded engineering evidence.
+  - The private candidate interface and portable synthetic reference set are available for engineering use.
+  - TL-0708 freezes the qualified artifact and this sheet after candidate verification.
   - Stable release and portfolio acceptance occur at TL-0710.
   expected_test_tier: targeted
   full_test_triggers:

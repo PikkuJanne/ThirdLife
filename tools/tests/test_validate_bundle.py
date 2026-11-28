@@ -3998,6 +3998,7 @@ class SingleGuestContinuationTests(unittest.TestCase):
 
     def test_pending_stable_claims_allow_candidate_interface_preparation(self) -> None:
         self.tasks["TL-0703"]["status"] = "done"
+        self.tasks["TL-0706"]["status"] = "ready"
         for task_id in ("TL-0704", "TL-0705"):
             self.tasks[task_id]["status"] = "blocked"
 

@@ -1,0 +1,110 @@
+ThirdLife Setup Core - Technical workshop record
+Classification: WORKSHOP_RESTRICTED
+Schema: workshop-technical-v3
+Job: job-f4b44f19e85e4f8eaee5a7163721506a
+Device: device-5c3ca04f53ff4ac2a4d39906680e2208
+Job created: 2026-11-25T10:00:00.0000000Z
+Job status: Active
+Readiness: Unknown. This audit gives no readiness approval.
+
+Record provenance
+Renderer build 1.0.0+4e78288867a59487aa19a67f30ce5d1111649785.
+Handover eligibility and sign-off require a separate review of current evidence.
+- Saved plan SHA-256 6c9a23f030340035b8d46a52a93a617028dd110df383e6fce501476b156b9571.
+  Impact SHA-256 f6957e324d13ccfe30b9edf1cad1d891dc50942149364d7e0d4173c9578ae6bb.
+  Catalog SHA-256 bf8db490a32f3a71ba6ce35c0a24ef91700d0f97536281fd1d2f69c395c90c89.
+  Profile SHA-256 675d6e038c779deadec6d14e08fb71ca1c0893a2db537afaf1d0d6186837aa31.
+  Policy SHA-256 a31ca86348602d6d378f96502627525c9a3f344f4be6f02afcc9bdb286fedb59.
+  Reviewed evidence SHA-256 291a42d09263e2850500db8b1cbbcc93c235d5c7165179bc017b2bb90876ac67.
+  Operator approval 1db2ab3a-235f-49db-ba68-9b04d3cccf29 at 2026-11-25T10:00:00.0000000Z.
+  Workshop operator code fixture-operator.
+
+Assessment summary
+Collection completed. Review the findings.
+Started: 2026-11-25T10:00:00.0000000Z
+Finished: 2026-11-25T10:00:00.0000000Z
+
+External sanitization
+Gate: Read-only assessment allowed after confirming no donor storage.
+Gate evaluated: 2026-11-25T10:00:00.0000000Z
+- No donor storage verified. Method: no_donor_storage. Verification: Verified.
+  Human confirmed. Human confirmation. Provider: workshop-intake. Operator code: fixture-operator. Recorded: 2026-11-25T10:00:00.0000000Z.
+  Evidence ID evidence-7bf7a24665194f728bf2327e5feabc1b.
+  External event: 2026-11-25T00:00:00.0000000Z. Policy: m1-intake-v1.
+
+Saved observations
+- os.architecture: x64
+  Observed. Provider observation. Provider: windows-operating-system. Recorded: 2026-11-25T10:00:00.0000000Z.
+  Evidence ID evidence-ccdeb9f8013e40728cfe0a334e5658d2.
+- os.family: windows_11
+  Observed. Provider observation. Provider: windows-operating-system. Recorded: 2026-11-25T10:00:00.0000000Z.
+  Evidence ID evidence-b56f75a077684e4da8d07fd4a889af89.
+- os.lifecycle.as_of: 2026-11-25
+  Observed. Provider observation. Provider: windows-operating-system. Recorded: 2026-11-25T10:00:00.0000000Z.
+  Evidence ID evidence-cb6c8beee782452fb5f024ba2dc0b6ec.
+- os.lifecycle.evaluated_on: 2026-11-25
+  Observed. Provider observation. Provider: windows-operating-system. Recorded: 2026-11-25T10:00:00.0000000Z.
+  Evidence ID evidence-a4ab51e6ac1446b0b42ac0e5492729bb.
+- os.lifecycle.fresh_through: 2026-12-25
+  Observed. Provider observation. Provider: windows-operating-system. Recorded: 2026-11-25T10:00:00.0000000Z.
+  Evidence ID evidence-14f253aadb8c479bb747d3e3b733a3bc.
+- os.lifecycle.revision: thirdlife.windows-lifecycle.2026-11-25.v1
+  Observed. Provider observation. Provider: windows-operating-system. Recorded: 2026-11-25T10:00:00.0000000Z.
+  Evidence ID evidence-9b9d1c11ab9e48f5889f988debb10af8.
+- os.lifecycle.source: microsoft.windows-client.release-health
+  Observed. Provider observation. Provider: windows-operating-system. Recorded: 2026-11-25T10:00:00.0000000Z.
+  Evidence ID evidence-0486f3a391a54ebe9a5537fe4b8cdf27.
+- os.support_target: supported
+  Observed. Provider observation. Provider: windows-operating-system. Recorded: 2026-11-25T10:00:00.0000000Z.
+  Evidence ID evidence-e187dfdc7cf148a4a2392ea1ac2b0362.
+- system.architecture: x64
+  Observed. Provider observation. Provider: windows-system-inventory. Recorded: 2026-11-25T10:00:00.0000000Z.
+  Evidence ID evidence-19e01647c3234f1c86994e231789b93e.
+
+Manual check records
+No manual results are saved.
+
+Repair and retest records
+No repair record is saved.
+
+Policy
+No policy decision is saved for the current assessment.
+
+Next step
+Review unresolved findings and complete applicable checks before deciding what to do with the device.
+
+Machine-wide setup journal
+These are saved transaction results. Device readiness requires separate verification.
+- Notepad++.Notepad++ 8.9.9.1 from notepad-plus-plus-releases. Requested scope machine-wide.
+  Independent verification confirmed the requested version is installed machine-wide and passed the launch check.
+  Recorded at 2026-11-25T10:00:00.0000000Z. Plan SHA-256 6c9a23f030340035b8d46a52a93a617028dd110df383e6fce501476b156b9571.
+
+Preparation action disposition
+The current plan meets its essential action requirements.
+Whole-device acceptance still requires applicable device checks, cold-boot verification and finalization.
+
+Current plan. Plan SHA-256 6c9a23f030340035b8d46a52a93a617028dd110df383e6fce501476b156b9571.
+- document_editing (essential). Independently verified. This action meets its requirement.
+  Journal result PackageLaunchVerified at 2026-11-25T10:00:00.0000000Z.
+
+Independent profile verification
+No profile verification result is saved for this job.
+
+Workshop finalization
+Rules M6-finalization-1.
+Current evidence version a8f6cc06f7b83c93a9ee0129a4fc85a2d07dddd38d7e9e2fe2b32322251fc4f0.
+Required finalization checks remain open.
+- Workshop accounts. Required, blocks handover. No current result recorded. Unconfirmed.
+- Browser sessions. Required, blocks handover. No current result recorded. Unconfirmed.
+- Wi-Fi profiles. Required, blocks handover. No current result recorded. Unconfirmed.
+- Workshop credentials. Required, blocks handover. No current result recorded. Unconfirmed.
+- Workshop shares. Required, blocks handover. No current result recorded. Unconfirmed.
+- Test media. Required, blocks handover. No current result recorded. Unconfirmed.
+- Diagnostic exports. Required, blocks handover. No current result recorded. Unconfirmed.
+- Downloads and package residue. Required, blocks handover. No current result recorded. Unconfirmed.
+- VPN and remote support. Required, blocks handover. No current result recorded. Unconfirmed.
+- Clipboard and key material. Required, blocks handover. No current result recorded. Unconfirmed.
+- Pending restart. Required, blocks handover. No current result recorded. Unconfirmed.
+
+Saved operator confirmations
+No operator confirmation is saved.
