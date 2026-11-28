@@ -115,3 +115,38 @@ continuity pages passed on the integrated documentation.
                  'tests/ThirdLife.Reports.Tests/ThirdLife.Reports.Tests.csproj') `
   -Filter 'FullyQualifiedName~Support'
 ```
+
+## Candidate documentation verification
+
+On 28 November 2026 the active Windows 11 Pro native x64 host (build
+26300) ran the candidate documentation review in an isolated worktree
+based on `ed83edec54cbcc6da32b77fa5027e9f80647cafe`. The tested
+application, .NET tests, runner and governance regression sources
+match `023348e04e51f2c464cb755af4488af43786ba19`. The bundle and
+repository validators also passed on the committed documentation.
+
+The Release build had zero warnings and errors. Targeted passed in
+228.849 s with 1,451 Quick and 15 focused UI and Reports cases and zero
+skips. The selected cases included exact support preview and reopened
+receipt recovery, controlled Toggle Keys approval and reversal,
+distinct Windows Update findings, and bounded File History sample
+comparison. Native recipient changes and File History restoration were
+outside this run. The separate complete Python governance regression
+passed 323 tests in 323.839 s, including the check that TL-0706 remains
+selectable while its stable release prerequisites are pending.
+
+The documentation review followed the support procedure from preview
+through interrupted publication and reopened receipt verification.
+It checked five labels against the WPF controls and resolved 136
+local references including 16 heading anchors. The scope review
+distinguished the private MSI lifecycle, read-only native observations,
+controlled results, and unobserved stable behavior. Full and Extended
+runtime tiers were outside this documentation and task-graph change.
+
+```powershell
+.\eng\verify.ps1 -Tier Targeted -Restore `
+  -TestProject @('tests/ThirdLife.UI.Tests/ThirdLife.UI.Tests.csproj',
+                 'tests/ThirdLife.Reports.Tests/ThirdLife.Reports.Tests.csproj') `
+  -Filter '(FullyQualifiedName~Support|FullyQualifiedName~AuditBackupReadinessTests|FullyQualifiedName~AuditToggleKeysTests|FullyQualifiedName~FileHistoryRestoreProbeTests)&Category!=ActiveMachine&Category!=Extended&Category!=SandboxOnly'
+python -m unittest discover -s tools/tests -p 'test_*.py'
+```
