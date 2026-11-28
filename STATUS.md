@@ -109,8 +109,15 @@ TL-0705 completed the private candidate documentation and claim index.
 Stable completion awaits recipient accessibility, backup and restore, and
 exact installer evidence from TL-0701, TL-0702 and TL-0704. Supported versions,
 maintenance and confidential reporting remain pending the release disposition.
-TL-0706 can continue the candidate interface and samples.
 [Claim evidence](artifacts/evidence/TL-0705/claim-evidence.md)
+
+TL-0706 documents the exact private 0.3.8 package, its local desktop and
+recovery procedures, and nine synthetic references. The unpacked app
+reopened a synthetic job with assessment blocked and saved the report
+and exact reviewed support archive through the ordinary desktop. Stable
+interface completion awaits TL-0704 exact installed lifecycle and TL-0705
+stable claim evidence. [Release interface](RELEASE_INTERFACE.md) ·
+[Sample manifest](artifacts/evidence/TL-0706/sample-manifest.json)
 
 TL-0607 gates Handover sign-off on the exact current evidence and verified
 outputs. Sign-off history survives reopening and becomes historical after
