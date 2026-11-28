@@ -11,18 +11,23 @@ Security controls must preserve the standalone project boundary. Future portfoli
 
 ## 2. Supported reporting path
 
-The current packages are private engineering artifacts. Publicly supported
-versions, the security contact and disclosure handling remain open for
-the exact candidate. Repository private vulnerability reporting was
-disabled at the 27 November 2026 evidence review. Before exposing a
-candidate, record the approved confidential contact, expected response
-handling and supported versions.
+ThirdLife Setup Core is in active development. Current packages are private
+engineering artifacts. The supported stable version list and maintenance
+window are pending the stable-release decision. GitHub private vulnerability
+reporting was disabled when checked on 28 November 2026. Keep vulnerability
+details, device records, secrets, diagnostic archives and reproduction
+material off public issues. Keep the report in local custody until an
+authorized confidential channel is available.
+[Reporting status check](artifacts/evidence/TL-0705/claim-evidence.md#reporting-and-release-status)
 
 Stop the affected operation after an unexpected privileged action, trust
-mismatch or possible data exposure. Keep vulnerability details, device
-records, secrets, diagnostic archives and reproduction material off public
-issues. Share a reviewed sanitized record through the authorized channel
-when it is available. [Support guidance](docs/support.md)
+mismatch or possible data exposure. Keep the current job and its saved
+state. Use the confidential reporting route recorded for the exact exposure.
+The controlled pilot requires a named contact and permitted transfer
+channel. Stable distribution requires accountable support and security
+decisions that record the approved reporting route, how reports will be
+handled, and which versions are supported.
+[Support guidance](docs/support.md) · [Pilot incident procedure](docs/pilot/support-and-incident.md)
 
 ## 3. Protected assets
 

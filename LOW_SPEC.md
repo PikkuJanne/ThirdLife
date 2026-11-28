@@ -87,11 +87,21 @@ For each benchmark or resource-sensitive test, record:
 - cleanup result; and
 - limitation or claim boundary.
 
-The current evidence index links the active-machine profile, hashed
-synthetic workloads and measured resource and recovery outcomes. It keeps
-the observed in-memory workload and delayed-destination fixture scoped
-to their recorded conditions.
-[Resource evidence index](artifacts/evidence/TL-0705/claim-evidence.md)
+The measurements below came from the active reference machine. Its
+sanitized profile records Windows 11 Pro native x64, the i7-10750H
+with 12 logical processors, 16 GiB RAM, and reported NVMe/SSD storage.
+The source records identify the toolchain and exact tested revisions.
+[Reference machine](docs/testing/reference-machine-profile.md)
+
+| Workload and constraint | Measured result | Coverage limit |
+| --- | --- | --- |
+| TL-0112 synthetic assessment, 16 providers and 63 facts per provider, in-memory store | One worker completed in 72.9606 ms with a working-set sample of 85,479,424 bytes. Four workers completed in 12.0092 ms with a working-set sample of 87,347,200 bytes. [Metrics](artifacts/evidence/TL-0112/resource-metrics.json) · [Workload hashes](artifacts/evidence/TL-0112/inputs.json) | Process samples include test-host and JIT activity. The run did not measure peak memory, database growth, filesystem or network behavior. |
+| TL-0702 Handover fixture, 16 synthetic providers, one worker, software rendering, 640 × 420 DIP, simulated 350 ms destination delay | Cancellation reached durable state in 486 ms. The fixture reopened the same job in 126 ms. [Scenario and source revision](artifacts/evidence/TL-0702/handover-sample.md) · [Fixture source hash](artifacts/evidence/TL-0705/claim-evidence.md#workload-provenance) | The delay was injected. The measured outcome covers cancellation and reopening. |
+
+Production peak memory, temporary storage and cache growth budgets remain
+open. The stable matrix records the pending exact-candidate measurements.
+These observations establish no system minimum or cross-hardware certification.
+[Stable matrix](artifacts/matrices/core-1.0-stable.md) · [Claim evidence index](artifacts/evidence/TL-0705/claim-evidence.md)
 
 Initial numerical budgets remain `TBD` until measured. Codex must not invent a threshold to make a gate appear complete. Once a budget is approved, regression beyond it requires investigation, an explicit accepted trade-off, or a release-blocking limitation.
 

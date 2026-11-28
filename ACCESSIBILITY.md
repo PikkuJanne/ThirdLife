@@ -41,9 +41,16 @@ TL-0116 integrated audit checks retain the scope of their original builds.
 
 Handover checks also exercised the exact backup drive review with keyboard
 focus, UI Automation states and wrapped controls at 200% fixture scaling,
-with an isolated high-contrast palette. Audible output and the physical
-display settings for that candidate remain outside those observations.
+with an isolated high-contrast palette.
 [Handover technical evidence](artifacts/evidence/TL-0608/backup-readiness-controls.md)
+
+A separate external Windows run at the application's reported 240 DPI
+(250%) reopened the same saved job and workshop report, observed three UI
+Automation announcements, and verified fractional wheel scrolling. Decide,
+Prepare and Verify also have a separate keyboard fixture with controlled
+backends. Audible speech, physical display usability and coverage across
+assistive technologies remain unobserved for the candidate.
+[External accessibility audit](artifacts/audits/v0.1-accessibility.md)
 
 ## 3. Recipient-controlled accessibility setup
 
@@ -59,6 +66,12 @@ Rules:
 - Do not create an online identity or retain personal secrets.
 - In sealed handover, do not apply recipient-specific preferences; record them as pending guidance.
 - Accessibility setup must not be a prerequisite for the operator UI itself being accessible.
+
+Assisted Handover tested the Toggle Keys review, apply, independent check
+and reversal with a controlled adapter. The native check read the current
+settings unelevated. Actual recipient-approved changes and reversal remain
+unobserved. Sealed Handover leaves personal choices pending.
+[Toggle Keys verification](artifacts/evidence/TL-0701/toggle-keys.md)
 
 ## 4. Reports and exported guidance
 

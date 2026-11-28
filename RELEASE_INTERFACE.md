@@ -167,6 +167,13 @@ The B1 release does not promise a portfolio offline package cache or suite deplo
 
 ## 9. Resource behavior and hardware-evidence limits
 
+The private engineering evidence covers the hashed in-memory assessment
+on the active reference machine and cancellation and reopening under an
+injected 350 ms destination delay. Stable peak memory, temporary storage
+and cache growth measurements remain pending for the exact candidate.
+[Reference-machine profile](docs/testing/reference-machine-profile.md) ·
+[Measurements and constraints](LOW_SPEC.md#5-resource-evidence)
+
 At `TL-0706`, record:
 
 - active reference-machine profile: Windows edition/build, CPU, installed memory, storage type/free space, GPU status, and relevant toolchain versions;
@@ -193,7 +200,12 @@ Document:
 - secrets handling;
 - support-bundle review;
 - known security limitations;
-- public reporting route.
+- public-facing security reporting instructions and the approved confidential channel.
+
+Stable version coverage and the approved confidential reporting route
+remain pending. The security policy records the current reporting status
+and stop-work instructions.
+[Security reporting](SECURITY.md#2-supported-reporting-path)
 
 ## 11. Support bundle
 
@@ -207,6 +219,12 @@ Document:
 - safe destination requirements.
 
 It excludes user documents, recordings, message bodies, browser history, credentials, keys, sibling-app content, and full identifying fields by default.
+
+Handover previews the exact local ZIP. The publication record can be
+retried in the current window or verified against the saved digest after
+reopening the job. Follow the support procedure and use the approved
+channel for any onward transfer.
+[Export and recovery procedure](docs/support.md#recover-an-interrupted-export)
 
 ## 12. Sample artifacts
 
