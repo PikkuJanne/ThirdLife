@@ -122,11 +122,15 @@ confirmed the exact reviewed support publication in a second session.
 The earlier 0.3.2-dev ZIP saved the exact Job Seeker configuration
 through the native picker. The 0.3.8 MSI lifecycle used its byte-exact
 persistence assembly to open and verify the populated store.
-The guest's installed main window requires a qualified standard-user
-desktop after Windows first-use privacy choices are resolved.
+On the prepared standard-user desktop in ThirdLife-W11, the exact 0.3.8
+MSI opened the installed window, created a synthetic job, kept assessment
+blocked before intake and reopened the same job after relaunch. The private
+1.0.0 upgrade rehearsal reopened that job and preserved the closed store
+through repair and removal. Stable and adopted pilot packages require their
+own qualification.
 [0.3.8 desktop check](artifacts/evidence/TL-0706/private-interface.md#private-038-packaged-desktop)
 · [Historical ZIP check](artifacts/evidence/TL-0706/private-interface.md)
-· [Installed lifecycle coverage](artifacts/evidence/TL-0704/schema-22-private-lifecycle.md)
+· [Installed windows and lifecycle](artifacts/evidence/TL-0704/installed-private-windows.md)
 
 ## 5. Data, inputs and outputs
 

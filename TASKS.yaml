@@ -4525,9 +4525,20 @@ tasks:
     when the fixture, approved scope, protected broker artifact, and relevant behavior still match.
   - Group ApplicationAccept, ApplicationDecline, and ApplicationCancel in one attended window where practical. Each case presents
     a new exact saved plan for WPF approval and its own Windows choice. Codex handles technical observation and recovery checks.
-  evidence: []
-  blocked_reason: The prepared cases are waiting for an attended guest window in which the operator can approve the exact plans
-    in WPF and make the actual Windows consent choices. The earlier acceptance attempt expired at CandidateReady and cleaned up.
+  evidence:
+  - summary: The current approval-free WPF preview reopened the same three-action plan and impact with zero approvals, journal entries, or broker attempts.
+    task: TL-0318
+    command: eng/run-thirdlife-hyperv.ps1 -Prepare followed by -Scenario Verify and -Scenario ApplicationPreview
+    tier: targeted
+    result: passed
+    date: '2026-11-29'
+    duration: 137.653 s protected verification and 112.195 s guest preview
+    environment: ThirdLife-W11 Windows 11 Pro build 26300 native x64 and the limited Basic-console token
+    reference: artifacts/evidence/TL-0318/report.md#readiness-evidence, c5df5d9d3dc54ed2581364a864f503dabbb21863
+    limitation: Approval-free fixture only. Each attended case still needs a fresh plan approval and Windows prompt decision.
+  blocked_reason: The pinned candidate passed current guest preview. Reopen the three live cases in one attended Basic-console
+    session when the operator can approve each exact WPF plan and choose Windows Yes for acceptance, No for decline, and Yes
+    for cancellation before the fixture invokes the application Cancel control.
   notes:
   - This is the live execution portion of TL-0313, with staged preview, timeout, and provenance recorded in its evidence report.
   - Continue TL-0314 technical preparation and independent package work while this execution is pending.
@@ -8318,9 +8329,39 @@ tasks:
     environment: Active unelevated Windows 11 Pro native x64 host with locked restore
     reference: artifacts/evidence/TL-0704/schema-22-private-lifecycle.md, d57ce297ff57845046bcd9a78afc070ef7db5f2a
     limitation: Deterministic Full scope. The exact private guest lifecycle results and limits are recorded separately.
+  - summary: Reverified the exact 0.3.6 and 0.3.8 private installers and reproduced the private 1.0.0 upgrade rehearsal from current merged source.
+    task: TL-0704
+    command: Locked development publish, native MSI authoring, independent digest comparison, native table and cabinet readback, and package verifier tests
+    tier: targeted
+    result: passed
+    date: '2026-11-29'
+    duration: 32.315 s and 24.527 s clean builds, 0.196 s MSI inventory and extraction, 1.260 s for 11 focused tests
+    environment: Two clean active-machine Windows 11 native x64 worktrees and the exact private artifacts
+    reference: artifacts/evidence/TL-0704/private-qualification-candidates.md, c5df5d9d3dc54ed2581364a864f503dabbb21863
+    limitation: Unsigned engineering artifacts with separately staged .NET Desktop 10.0.11. Production publisher, signing, runtime admission and controlled-pilot artifact adoption remain separate.
+  - summary: The standard-user guest desktop opened both installed windows and the exact private 0.3.8 to 1.0.0 upgrade, downgrade refusal, repair, and uninstall preserved the same schema-22 job.
+    task: TL-0704
+    command: Limited interactive Windows Installer driver and installed-window observers with independent file, registration, and SQLite readback
+    tier: targeted
+    result: passed
+    date: '2026-11-29'
+    duration: 18.043 s 0.3.8 observer, 26.410 s resumed 1.0.0 upgrade through removal including 17.187 s installed window
+    environment: Existing ThirdLife-W11 Windows 11 Pro build 26300.9974 native x64, dedicated standard-user Basic console, and private .NET Desktop 10.0.11
+    reference: artifacts/evidence/TL-0704/installed-private-windows.md, exact private artifacts 37c2e904f24005faa27c0694f5569074e27118ad565ef6bf6934513131aa2319 and 0a28bd72ce8ec29060e5ca6fd5d89558c0216e919b1f42be5405b7b79f63b706
+    limitation: Private engineering rehearsal. The 0.3.8 canceled-uninstall registration limitation remains. The production installer and actual controlled-pilot upgrade source retain their own qualification.
+  - summary: Native interruption preserved the same closed job during fresh install, repair and upgrade. Canceled private 1.0.0 removal required exact reinstall for registration recovery.
+    task: TL-0704
+    command: Exact native Windows Installer record callback cases with separate hash-bound reinstall recovery and limited interactive readback
+    tier: extended
+    result: passed
+    date: '2026-11-29'
+    duration: Approximately 2.6 s install, 5.5 s repair, 7.6 s upgrade, 5.5 s removal cancellation, and 2.5 s recovery
+    environment: Existing ThirdLife-W11 Windows 11 Pro build 26300.9974 native x64 and the same dedicated standard-user profile
+    reference: artifacts/evidence/TL-0704/installed-private-windows.md#native-interruption-and-recovery, exact fixture 06793e148b34f7c0d273fb09c68f095d1d225080644513f956bc961af3997e2a
+    limitation: Explicit recovery passed. Canceled removal restored all files while leaving registration advertised in both investigated private versions. Production qualification remains open.
   blocked_reason: Exact production installer and controlled-pilot baseline artifacts are unavailable. Reopen the stable
-    lifecycle with reviewed digests, release identity, signing and runtime dependency admission, and a verified standard-user
-    ThirdLife-W11 desktop with Windows first-use choices resolved.
+    lifecycle with their reviewed digests, release identity, signing and runtime dependency admission. The documented
+    ThirdLife-W11 standard-user desktop preparation passed for private qualification.
   notes:
   - Prepare and review candidate bytes before native qualification. TL-0708 freezes the qualified bytes after the matrix and interface work.
     A changed package identity, signer or payload requires qualification against the changed bytes.
@@ -8417,13 +8458,22 @@ tasks:
     environment: Isolated active Windows 11 Pro native x64 worktree, build 26300, SDK 10.0.400 and Python 3.14.7
     reference: artifacts/evidence/TL-0705/claim-evidence.md#candidate-documentation-verification, 023348e04e51f2c464cb755af4488af43786ba19
     limitation: Private candidate documentation and controlled regressions. Exact stable claims and accountable reporting support remain pending.
+  - summary: Prepared the exact support and confidential-reporting disposition and reconciled the scoped private startup and installer evidence.
+    task: TL-0705
+    command: Read-only GitHub channel check, bundle validation, focused document tests, and local link and anchor review
+    tier: focused
+    result: passed
+    date: '2026-11-29'
+    duration: 18.099 s GitHub review, 4.337 s bundle validation, 1.232 s for 3 focused tests, 0.054 s for 63 references
+    environment: Active Windows 11 native x64 host, merged PR 131 source and GitHub repository readback
+    reference: artifacts/evidence/TL-0705/stable-support-disposition.md, base c5df5d9d3dc54ed2581364a864f503dabbb21863
+    limitation: The confidential reporting channel is currently disabled. Support commitments and enabling the channel await the TL-0710 disposition.
   notes:
   - The private candidate documentation and claim index are complete at engineering scope.
   - TL-0710 carries actual accountable support, release, security/privacy, and accessibility scope decisions.
   blocked_reason: Reopen stable documentation when TL-0701 records recipient accessibility, TL-0702 records native backup
-    and attributable restore, and TL-0704 records the exact stable installer lifecycle and data preservation. Finish the draft
-    with the candidate's proposed version coverage, maintenance window, named confidential channel and handling procedure
-    for the accountable TL-0710 decision.
+    and attributable restore, and TL-0704 records the exact stable installer lifecycle and data preservation. The prepared version
+    coverage, maintenance window, named confidential channel and handling procedure await the accountable TL-0710 decision.
   expected_test_tier: targeted
   full_test_triggers:
   - Run the full tier when this task changes a data/migration, privilege, package/update, installer/lifecycle, backup, or

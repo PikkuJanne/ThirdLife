@@ -10,9 +10,9 @@ which still need exact release scope.
 | Operator accessibility | External 240 DPI keyboard, UI Automation and fractional wheel checks. Separate fixtures exercised scaled and high-contrast Handover controls. [External audit](../../audits/v0.1-accessibility.md) · [Handover keyboard evidence](../TL-0608/backup-readiness-controls.md) | Each result covers the recorded build, route and environment. Audible speech, physical display usability and wider assistive-technology coverage remain unobserved. |
 | Recipient accessibility | Native unelevated Toggle Keys read and controlled apply, independent check and reversal. [Toggle Keys evidence](../TL-0701/toggle-keys.md) | Real mutation and reversal require the exact recipient-approved native operation. |
 | Backup onboarding | Bounded destination preflight and protected sample preparation, reopening and comparison. [Sample continuity](../TL-0702/reopen-sample.md) · [Restore attribution](../TL-0702/restore-attribution-review.md) | Equal bytes leave backup pending. A native backup and an attributable restore of the exact sample remain open. |
-| Resources | Hashed assessment inputs, single-worker and four-worker working-set/time observations, and a separate 350 ms delayed-destination scenario. [Metrics and constraint summary](../../../LOW_SPEC.md#5-resource-evidence) · [Input hashes](../TL-0112/inputs.json) · [Reference machine](../../../docs/testing/reference-machine-profile.md) | In-memory assessment and injected delay. Stable peak memory, temporary storage and cache growth remain unmeasured by these scenarios. |
-| Support export | Protected exact preview, local publication, and verification after reopening. [Support recovery](../TL-0606/reopened-support-recovery.md) | The test retained the verified archive locally. Confidential forwarding and response handling require an approved route. |
-| Installer lifecycle | Private MSI 0.3.6 to 0.3.8 in the existing guest standard-user profile. A private packaged reader reopened the migrated archive after repair and removal. Exact reinstall recovered registration after canceled removal. [Private schema-22 lifecycle](../TL-0704/schema-22-private-lifecycle.md) | The installed WPF window, exact production and pilot bytes, and release admission remain open. |
+| Resources | Hashed assessment inputs, single-worker and four-worker working-set and time observations, a 350 ms delayed-destination scenario, and measured private unpacked startup. [Metrics and constraint summary](../../../LOW_SPEC.md#5-resource-evidence) · [Input hashes](../TL-0112/inputs.json) · [Reference machine](../../../docs/testing/reference-machine-profile.md) | The assessment used an in-memory store and the destination delay was injected. The launch runs cover only their named private builds and host context. Stable resource budgets remain open. |
+| Support export | Protected exact preview, local publication, and verification after reopening. The unpacked 0.3.8 desktop also made an exact approved ZIP from the reopened synthetic job. [Support recovery](../TL-0606/reopened-support-recovery.md) · [Private packaged desktop](../TL-0706/private-interface.md#private-038-packaged-desktop) | Verified local copies. Confidential forwarding and response handling require an approved route. |
+| Installer lifecycle | Both private installed windows opened under a standard user. The 0.3.8 to 1.0.0 private upgrade preserved and reopened the same job, and repair and removal preserved the closed store. The earlier 0.3.6 to 0.3.8 run covers the schema migration. [Installed windows](../TL-0704/installed-private-windows.md) · [Earlier migration](../TL-0704/schema-22-private-lifecycle.md) | Canceled removal restored files and required exact reinstall for registration in both private versions. The production and adopted pilot artifacts require their own installed checks. |
 
 The candidate maintenance, contact and limitation pages remain usable
 while the release-specific decisions and observations are pending.
@@ -31,12 +31,15 @@ route, response terms, version coverage or maintenance commitment.
 
 Before finalizing the stable wording, reconcile TL-0701's recipient
 accessibility evidence, TL-0702's File History backup and attributable restore,
-and TL-0704's exact installer and preservation results. Document the
-proposed exact version coverage, maintenance window, named confidential
-channel and report handling for the accountable decision at TL-0710.
-Stable distribution remains at TL-0710.
-Independent interface and sample preparation continues at TL-0706.
-[Task graph](../../../TASKS.yaml) · [Security guidance](../../../SECURITY.md#2-supported-reporting-path)
+and TL-0704's exact installer and preservation results. Use the proposed
+version coverage, maintenance window, confidential channel and handling
+procedure when preparing the accountable decision at TL-0710.
+Stable distribution remains at TL-0710. On 29 November, a read-only
+check reconfirmed that GitHub's private reporting feature was disabled.
+The linked proposal states the draft support terms and which operations
+or claims still need evidence or a decision. The merged TL-0706 private
+interface and synthetic samples are available for reuse at their recorded scope.
+[Stable support and reporting proposal](stable-support-disposition.md) · [Task graph](../../../TASKS.yaml) · [Security guidance](../../../SECURITY.md#2-supported-reporting-path)
 
 ## Workload provenance
 

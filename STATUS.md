@@ -1,6 +1,6 @@
 # ThirdLife Setup Core - Current status
 
-**Snapshot date** 2026-11-28  
+**Snapshot date** 2026-11-29  
 **Bundle baseline** 0.8.0  
 **Runtime authority** Active Codex machine only. Remote CI is supplementary.
 
@@ -23,10 +23,11 @@ still requires exact action approval and applicable Windows consent.
 
 TL-0317 qualified the no-op broker in the same-machine Windows 11 guest.
 TL-0313 completed application orchestration at implementation scope.
-Ordinary broker-dependent dispatch still requires TL-0318 live application
-qualification and the TL-0314 privilege decision.
-[Guest qualification](artifacts/evidence/TL-0317/report.md)
-[Application orchestration](artifacts/evidence/TL-0313/report.md)
+The current TL-0318 preview reopened its exact plan with zero approvals
+and zero dispatches. The prepared live cases await the operator's exact
+WPF approvals and Windows choices in one attended guest session. Ordinary
+broker-dependent dispatch also requires the applicable TL-0314 disposition.
+[Preview and attended cases](artifacts/evidence/TL-0318/report.md)
 
 TL-0501 and TL-0502 cover approval-bound scheduling and attributable action
 skips. TL-0503 checks current platform, storage and power before package
@@ -107,9 +108,11 @@ remain explicit after reopening. [Support export evidence](artifacts/evidence/TL
 
 TL-0705 completed the private candidate documentation and claim index.
 Stable completion awaits recipient accessibility, backup and restore, and
-exact installer evidence from TL-0701, TL-0702 and TL-0704. Supported versions,
-maintenance and confidential reporting remain pending the release disposition.
-[Claim evidence](artifacts/evidence/TL-0705/claim-evidence.md)
+exact installer evidence from TL-0701, TL-0702 and TL-0704. The proposed
+version coverage, maintenance window and confidential reporting procedure
+await the TL-0710 release disposition.
+[Claim evidence](artifacts/evidence/TL-0705/claim-evidence.md) ·
+[Support disposition](artifacts/evidence/TL-0705/stable-support-disposition.md)
 
 TL-0706 documents the exact private 0.3.8 package, its local desktop and
 recovery procedures, and nine synthetic references. The unpacked app
@@ -129,16 +132,14 @@ Keys. Native observations cover unelevated reads and File History destination
 prerequisites. Exact setting changes and live backup and restore remain pending.
 [Toggle Keys](artifacts/evidence/TL-0701/toggle-keys.md) · [Backup readiness](artifacts/evidence/TL-0702/readiness.md)
 
-The private ZIP launched unelevated and saved the exact reviewed synthetic
-configuration through the native folder picker. On ThirdLife-W11, the
-private 0.3.6-to-0.3.8 MSI upgrade preserved the schema-21 database.
-The newer reader migrated it to schema 22 and verified the same archived
-job after repair and removal. Reinstalling exact 0.3.8 recovered
-registration after canceled removal. The installed window awaits a desktop with
-Windows first-use privacy choices resolved. TL-0704 retains qualification
-of the exact production and pilot artifacts.
-[Private candidate](artifacts/evidence/TL-0706/private-interface.md)
-[Guest MSI evidence](artifacts/evidence/TL-0704/schema-22-private-lifecycle.md)
+The installed private 0.3.8 and 1.0.0 windows opened on the prepared
+ThirdLife-W11 standard-user desktop. Upgrade, downgrade refusal, repair
+and removal preserved the same schema-22 job. Canceled removal left
+registration incomplete in both private versions. Exact reinstall recovered
+registration before normal removal. TL-0704 retains qualification of exact
+production and pilot artifacts.
+[Installed windows and lifecycle](artifacts/evidence/TL-0704/installed-private-windows.md) ·
+[Earlier migration and recovery](artifacts/evidence/TL-0704/schema-22-private-lifecycle.md)
 
 TL-0703 is complete. Jobs separately approves deletion of one archived job
 and its recorded files. A locked copy left recoverable approval, and the
