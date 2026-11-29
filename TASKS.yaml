@@ -7602,6 +7602,16 @@ tasks:
     environment: Active Windows 11 native x64 host with isolated store and archive fixtures
     reference: artifacts/audits/v0.1-security-privacy.md, e94f10343f1f703612c2ac0310d2c8570c10c776
     limitation: Current protected data and package preflight only. Actual recipient Windows operations, guest lifecycle and accountable release scope stay open.
+  - summary: Refreshed the dependency and private artifact portion of the pilot review after the TL-0711 licensing integration.
+    task: TL-0609
+    command: Locked solution restore, NuGet vulnerable package inventory, exact PyYAML release and wheel digest check, and TL-0711 receipt review
+    tier: targeted supply-chain review
+    result: passed
+    date: '2026-11-29'
+    duration: 5.389 s NuGet and 0.202 s PyPI
+    environment: Active Windows 11 native x64 host, official NuGet and PyPI advisory sources, clean integrated lock graph
+    reference: artifacts/audits/v0.1-security-privacy.md#licensing-cutover-follow-up, f4777048d537f2aade2f73e9bbc4d0568557ea72
+    limitation: Zero advisories returned for the queried inputs at the recorded time. The separate broker distribution, frozen pilot package, integrated live profile and pilot dispositions retain their scoped prerequisites.
   notes:
   - Codex technical inspection cannot establish independent security or privacy review. Accountable acceptance of pilot
     scope occurs at TL-0611.
