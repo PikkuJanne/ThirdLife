@@ -4,6 +4,9 @@ This draft describes the current private TRACE workflow. TL-0611 holds
 partner exposure. The active app runs unelevated and preserves the workshop
 job between stages. [Deployment](deployment-rollback.md)
 
+ThirdLife is free to use without registration. Open **About / Licences** for
+the complete terms and notices offline.
+
 1. In **Intake**, create or reopen the correct job and record the evidence
    from the approved external sanitization route. Stop preparation if the
    required sanitization or ownership checkpoint is missing.

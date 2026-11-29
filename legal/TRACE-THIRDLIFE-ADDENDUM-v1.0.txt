@@ -1,0 +1,84 @@
+TRACE - THIRDLIFE APPLICATION ADDENDUM
+Version 1.0 - 29 November 2026
+TRACE owner and licensor: Janne Vuorela
+
+1. Purpose and scope
+
+This addendum applies TRACE-RIGHTS-AND-USE-TERMS-v1.1.txt to the identified
+TRACE material supplied in ThirdLife Setup Core and its authorised product
+documentation. It adds ThirdLife-specific permissions and identification.
+The original v1.1 text remains unchanged. This addendum does not modify the
+licensing of PaperWorkShell or any other project.
+
+The original terms' scope exclusions, earlier-permission protections,
+third-party terms and mandatory rights remain fully effective. This addendum
+does not turn earlier MIT material into reserved-only material and does not
+claim that colours, standard values, general style or ideas are exclusively
+owned. A hash identifies bytes; it does not establish copyright or authorship.
+
+2. Ordinary use and private changes
+
+The application-use permissions in clause 3 expressly cover ThirdLife for
+personal, educational, nonprofit, public-sector and commercial purposes on
+any number of devices. They include lawful internal deployment, installation
+on prepared devices, normal configuration, official updates and backups.
+
+In addition to private accessibility and interoperability adjustments, a
+recipient may modify embedded TRACE expression for the same private or
+internal ThirdLife use permitted by section 3 of the ThirdLife Free Use
+Licence, including through a service provider acting on that recipient's
+behalf. These permissions include copying the supplied embedded TRACE source
+and assets as reasonably needed to compile, install, run, test and privately
+modify ThirdLife builds for that permitted use. A build made within these
+permissions does not require separate approval from Janne Vuorela.
+
+A recipient may submit relevant patches to the official project. The same
+limited public-fork and contribution permission in the ThirdLife Free Use
+Licence applies to embedded TRACE source, assets and changes needed for those
+contributions, subject to preserved third-party and earlier permissions.
+This is not a general permission to redistribute modified TRACE products or
+reuse protected TRACE material in unrelated applications or templates.
+
+An unchanged authorised ThirdLife distribution may be shared with its notices
+under the ThirdLife Free Use Licence. Normal installation, supported
+configuration, application-created data and official updates do not defeat
+that permission. Hardware sales and separate paid professional services are
+compatible with free ordinary application use. Earlier and third-party
+permissions remain independent.
+
+3. Outputs and illustrations
+
+The permissions for reports, recipient guides, screenshots, recordings,
+support, teaching, criticism, reviews and truthful commercial reporting in
+the ThirdLife Free Use Licence apply to the embedded TRACE elements needed
+for those uses. No TRACE attribution, watermark, fee, registration or
+licensing-server connection is imposed on ordinary generated outputs.
+Applicable privacy and third-party content rights remain intact.
+
+4. ThirdLife identification and duration
+
+For ThirdLife, the reservation in clause 6 includes ThirdLife and TRACE names
+and identifying material, subject to the original limitations, truthful
+references and applicable law. It does not claim verified registration or
+universal exclusivity. Public-hosting permissions remain unaffected.
+
+For ThirdLife, the future-official-release commitment in clause 8 is the
+THIRDLIFE-FREE-USE-POLICY.txt commitment. No acquired-copy permission is
+retroactively narrowed, converted into payment or made dependent on an
+account, registration, activation or expiry. The original PaperWorkShell
+paragraph continues to concern PaperWorkShell only.
+
+5. Scope records and interpretation
+
+The ThirdLife TRACE asset schedule identifies the actual integrated material,
+versions, known origins and applicable exclusions. The historical PWS prior-
+MIT schedule remains PWS evidence and is not relabelled as a ThirdLife grant.
+Where earlier permissions cover an incorporated element, they prevail for
+that element even if a schedule has omitted it or the filename has changed.
+
+Read this addendum as an extension of permitted ThirdLife use. It creates no
+new restrictions on rights already supplied by the original TRACE terms,
+the application licence, a prior or third-party licence, hosting terms or law.
+For the ThirdLife-specific uses addressed here, any additional permission
+expressly granted by this addendum prevails over a narrower reading of the
+generic TRACE terms.

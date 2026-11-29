@@ -15,7 +15,8 @@ Stable release and Team B/B1 exit are decided at `TL-0710`.
 | --- | --- |
 | Product family and name | ThirdLife / ThirdLife Setup Core |
 | Team | Team B / B1 |
-| Private MSI registration | **ThirdLife Setup Core (Private Preview)**, manufacturer field **ThirdLife**, version `0.3.8` |
+| Official publisher and application licence | Janne Vuorela · ThirdLife Free Use Licence 1.0. Read the complete terms and notices offline under **About / Licences** in current builds. [Licensing scope](legal/LICENSING-SCOPE.txt) |
+| Private MSI registration at the historical source below | **ThirdLife Setup Core (Private Preview)**, manufacturer field **ThirdLife**, version `0.3.8`. Current private builds label the manufacturer **Janne Vuorela**. |
 | Private ZIP metadata | `0.3.8-dev` |
 | Product scope | Windows 11 client on native x64. Windows 10, Windows Server, x86 and Arm64, including x64 emulation on Arm64, fall outside that scope. |
 | Private MSI admission | Windows 11 client build 26300 on native x64. |
@@ -276,7 +277,8 @@ guarantees are outside the claim scope.
 
 | Field | Core 1.0 stable disposition |
 | --- | --- |
-| Application ID, exact version, publisher and product licence | Draft placeholder pending release decision. |
+| Publisher and product licence | Janne Vuorela · ThirdLife Free Use Licence 1.0 for original first-party material. [Application licence](LICENSE.txt) · [TRACE and third-party scope](legal/LICENSING-SCOPE.txt) |
+| Application ID and exact release version | Draft placeholder pending exact candidate qualification and freeze. |
 | Artifact names, sizes, hashes, verification method, delivery route and immutable tag | Draft placeholder pending exact candidate qualification and freeze. |
 | Source revision, dependency-lock digest, third-party notices and SBOM digest | Draft placeholder pending the frozen version. |
 | Installed lifecycle, qualified Windows coverage and black-box evidence | Pending the exact candidate and TL-0704/TL-0707 qualification. |

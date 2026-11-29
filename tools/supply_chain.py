@@ -13,7 +13,6 @@ import argparse
 import base64
 import binascii
 import csv
-import datetime as dt
 import hashlib
 import io
 import ipaddress
@@ -32,6 +31,26 @@ from typing import Any, Iterable, Mapping, Sequence
 
 MATRIX_PATH = Path("docs/supply-chain/license-matrix.csv")
 DEPENDENCIES_PATH = Path("docs/supply-chain/dependencies.md")
+PRODUCT_LICENSE_PATH = Path("LICENSE.txt")
+PRODUCT_LICENSE_NAME = "ThirdLife Free Use Licence 1.0"
+LEGAL_PATH = Path("legal")
+REQUIRED_LEGAL_FILENAMES = (
+    "END-USER-LICENSING-SUMMARY.txt",
+    "LICENSING-SCOPE.txt",
+    "PRIOR-PERMISSIONS.json",
+    "THIRD-PARTY-NOTICES.txt",
+    "THIRDLIFE-FREE-USE-POLICY.txt",
+    "TRACE-ASSET-SCHEDULE.json",
+    "TRACE-COPYRIGHT-NOTICE.txt",
+    "TRACE-RIGHTS-AND-USE-TERMS-v1.1.txt",
+    "TRACE-THIRDLIFE-ADDENDUM-v1.0.txt",
+)
+PACKAGING_INPUTS = (
+    "eng/package-development-preview.ps1",
+    "tools/build_development_msi.py",
+    "tools/review_licensing_candidate.py",
+    "tools/verify_development_package.py",
+)
 BROKER_PROJECT_PATH = Path("src/ThirdLife.Broker/ThirdLife.Broker.csproj")
 BROKER_NATIVE_RUNTIME_PACK = "Microsoft.NETCore.App.Runtime.NativeAOT.win-x64"
 CATALOG_JSON_PROJECTION = "fixtures/catalog/catalog.json"
@@ -83,23 +102,12 @@ BROKER_AOT_BUILD_PACKAGES = frozenset(
     }
 )
 
-REVIEW_FIELDS = (
-    "Review status",
-    "Reviewer",
-    "Role",
-    "Review date",
-    "Result",
-    "Reviewed commit",
-    "Matrix SHA-256",
-)
-PENDING_REVIEW = {
-    "Review status": "Pending",
-    "Reviewer": "Not recorded",
-    "Role": "Not recorded",
-    "Review date": "Not recorded",
-    "Result": "Not recorded",
-    "Reviewed commit": "Not recorded",
-    "Matrix SHA-256": "Not recorded",
+POLICY_AUTHORITY = {
+    "Owner/licensor": "Janne Vuorela",
+    "Policy date": "2026-11-29",
+    "Policy source": "ThirdLife-TRACE-Licensing-Implementation-v1.0 / 01-OWNER-DIRECTION.txt",
+    "Owner direction SHA-256": "e6f11cbe13a69926e26ecff431087e5a1b6a246dc69875516f35c5b6f7bfe4e2",
+    "Technical verification": "Separate source- and artifact-bound Codex evidence",
 }
 
 MAX_TEXT_BYTES = 4 * 1024 * 1024
@@ -218,9 +226,10 @@ class SupplyChainResult:
     dependency_graph: Mapping[str, tuple[str, ...]]
     lock_digest: str
     matrix_digest: str
-    approval_state: str
+    policy_state: str
     errors: tuple[str, ...]
     input_digests: tuple[tuple[str, str], ...] = ()
+    legal_digest: str = ""
 
     @property
     def ok(self) -> bool:
@@ -1164,6 +1173,7 @@ def _record_build_graph_inputs(validation: _Validation) -> None:
         "eng/generate-sbom.ps1",
         "eng/verify.ps1",
         "tools/supply_chain.py",
+        *PACKAGING_INPUTS,
     )
     for relative_path in required:
         validation.read_bytes(validation.root / relative_path)
@@ -1180,6 +1190,29 @@ def _record_build_graph_inputs(validation: _Validation) -> None:
         return
     for path in project_paths:
         validation.read_bytes(path)
+
+
+def _record_legal_inputs(validation: _Validation) -> str:
+    required = {
+        PRODUCT_LICENSE_PATH.as_posix(),
+        *((LEGAL_PATH / name).as_posix() for name in REQUIRED_LEGAL_FILENAMES),
+    }
+    legal_root = validation.root / LEGAL_PATH
+    if legal_root.is_symlink() or legal_root.resolve().parent != validation.root:
+        validation.error("legal: directory must stay within the repository root")
+        return ""
+    paths = {validation.root / name for name in required}
+    paths.update(
+        path for path in _bounded_rglob(legal_root, "*", validation, "legal inputs")
+        if path.is_file() or path.is_symlink()
+    )
+    for path in sorted(paths):
+        data = validation.read_text(path, maximum=MAX_DOCUMENT_BYTES)
+        if data is not None and not data.strip():
+            validation.error(f"{validation.relative(path)}: legal input is empty")
+    return _aggregate_digest(
+        (path, data) for path, data in validation.input_bytes.items() if path in required
+    )
 
 
 def _validate_https_url(value: str, label: str, validation: _Validation) -> None:
@@ -1288,6 +1321,29 @@ def _validate_rights(row: Mapping[str, str], row_number: int, validation: _Valid
         )
 
 
+def _validate_distribution(row: Mapping[str, str], row_number: int, validation: _Validation) -> None:
+    plan = row["distribution_plan"]
+    kind, scope = row["component_type"], row["scope"]
+    allowed = {"remote-ci-only"} if kind == "github-action" else {"not-shipped"}
+    if kind == "nuget" and scope == "runtime" and row["declared_license"] in {"MIT", "Apache-2.0"}:
+        allowed.add("bundled-runtime")
+    if kind == "nuget" and row["component_id"] == BROKER_NATIVE_RUNTIME_PACK:
+        allowed.add("incorporated-in-separate-broker")
+    if kind == "catalog-application" and row["declared_license"] != "NOASSERTION":
+        allowed.add("separate-vendor-download")
+    if plan not in allowed:
+        validation.error(
+            f"{MATRIX_PATH.as_posix()}:{row_number}: distribution_plan is incompatible with component scope or licence"
+        )
+    if plan == "bundled-runtime" and (
+        "legal/THIRD-PARTY-NOTICES.txt" not in row["provenance_reference"].split("; ")
+        or row["proposed_redistribution_rights"].startswith("Proposed withheld")
+    ):
+        validation.error(
+            f"{MATRIX_PATH.as_posix()}:{row_number}: bundled runtime requires a recorded notice and conditional redistribution rights"
+        )
+
+
 def _validate_matrix_value(
     header: str, value: str, row_number: int, validation: _Validation
 ) -> None:
@@ -1392,6 +1448,7 @@ def _load_matrix(
             allow_repository_paths=True,
         )
         _validate_rights(row, index, validation)
+        _validate_distribution(row, index, validation)
         for proposal_field in (
             "proposed_license_conclusion",
             "proposed_installation_rights",
@@ -1436,52 +1493,6 @@ def _load_matrix(
     return components, matrix_digest
 
 
-def _git_commit_exists(root: Path, revision: str) -> bool:
-    try:
-        completed = subprocess.run(
-            ["git", "-C", os.fspath(root), "cat-file", "-e", f"{revision}^{{commit}}"],
-            stdin=subprocess.DEVNULL,
-            stdout=subprocess.DEVNULL,
-            stderr=subprocess.DEVNULL,
-            check=False,
-            timeout=GIT_TIMEOUT_SECONDS,
-        )
-    except (OSError, subprocess.TimeoutExpired):
-        return False
-    return completed.returncode == 0
-
-
-def _git_file_digest(root: Path, revision: str, path: Path) -> str | None:
-    object_name = f"{revision}:{path.as_posix()}"
-    try:
-        size_result = subprocess.run(
-            ["git", "-C", os.fspath(root), "cat-file", "-s", object_name],
-            stdin=subprocess.DEVNULL,
-            stdout=subprocess.PIPE,
-            stderr=subprocess.DEVNULL,
-            check=False,
-            timeout=GIT_TIMEOUT_SECONDS,
-        )
-        if size_result.returncode != 0:
-            return None
-        size = int(size_result.stdout.strip())
-        if size > MAX_MATRIX_BYTES:
-            return None
-        content_result = subprocess.run(
-            ["git", "-C", os.fspath(root), "show", object_name],
-            stdin=subprocess.DEVNULL,
-            stdout=subprocess.PIPE,
-            stderr=subprocess.DEVNULL,
-            check=False,
-            timeout=GIT_TIMEOUT_SECONDS,
-        )
-    except (OSError, ValueError, subprocess.TimeoutExpired):
-        return None
-    if content_result.returncode != 0 or len(content_result.stdout) != size:
-        return None
-    return hashlib.sha256(content_result.stdout).hexdigest()
-
-
 def _git_output(
     root: Path,
     arguments: Sequence[str],
@@ -1521,10 +1532,14 @@ def _is_governed_git_path(path_text: str) -> bool:
         "eng/generate-sbom.ps1",
         "eng/verify.ps1",
         "tools/supply_chain.py",
+        *PACKAGING_INPUTS,
+        PRODUCT_LICENSE_PATH.as_posix(),
         DEPENDENCIES_PATH.as_posix(),
         MATRIX_PATH.as_posix(),
         RUNTIME_CATALOG_PATH.as_posix(),
     }:
+        return True
+    if normalized.startswith(f"{LEGAL_PATH.as_posix()}/"):
         return True
     if normalized.startswith(".github/workflows/"):
         return path.parent.as_posix() == ".github/workflows" and path.suffix.casefold() in {
@@ -1564,6 +1579,8 @@ def _committed_governed_paths(root: Path, revision: str) -> set[str]:
             "NuGet.Config",
             "ThirdLife.sln",
             "global.json",
+            PRODUCT_LICENSE_PATH.as_posix(),
+            LEGAL_PATH.as_posix(),
         ],
         maximum=MAX_GIT_LIST_BYTES,
     )
@@ -1620,11 +1637,19 @@ def _verify_source_revision(result: SupplyChainResult, revision: str) -> None:
             ["rev-parse", "--verify", f"{revision}:{path_text}"],
             maximum=256,
         ).decode("ascii", errors="strict").strip()
+        # Legal bytes are themselves distributed and evidenced. Do not accept
+        # a working-tree line-ending rewrite that Git's text filter normalizes.
+        filter_arguments = (
+            ["--no-filters"]
+            if path_text == PRODUCT_LICENSE_PATH.as_posix()
+            or path_text.startswith(f"{LEGAL_PATH.as_posix()}/")
+            else [f"--path={path_text}"]
+        )
         working_oid = _git_output(
             result.root,
             [
                 "hash-object",
-                f"--path={path_text}",
+                *filter_arguments,
                 os.fspath(result.root / Path(path_text)),
             ],
             maximum=256,
@@ -1639,138 +1664,40 @@ def _verify_source_revision(result: SupplyChainResult, revision: str) -> None:
             )
 
 
-def _parse_review_table(
-    validation: _Validation, matrix_digest: str
-) -> str:
+def _parse_policy_authority(validation: _Validation) -> str:
     path = validation.root / DEPENDENCIES_PATH
     text = validation.read_text(path, maximum=MAX_DOCUMENT_BYTES)
     if text is None:
         return "invalid"
-    heading = "## Human licence and rights review"
-    heading_positions = [
-        index for index, line in enumerate(text.splitlines()) if line.strip() == heading
-    ]
-    if len(heading_positions) != 1:
-        validation.error(
-            f"{DEPENDENCIES_PATH.as_posix()}: expected one {heading!r} heading"
-        )
-        return "invalid"
+    heading = "## Owner licensing policy authority"
     lines = text.splitlines()
-    index = heading_positions[0] + 1
-    expected_header = ["Field", "Value"]
+    positions = [index for index, line in enumerate(lines) if line.strip() == heading]
+    if len(positions) != 1:
+        validation.error(f"{DEPENDENCIES_PATH.as_posix()}: expected one {heading!r} heading")
+        return "invalid"
 
-    def cells(line: str) -> list[str]:
+    rows: list[list[str]] = []
+    for line in lines[positions[0] + 1 :]:
         stripped = line.strip()
-        if not (stripped.startswith("|") and stripped.endswith("|")):
-            return []
-        return [part.strip() for part in stripped[1:-1].split("|")]
-
-    while index < len(lines):
-        stripped = lines[index].strip()
         if stripped.startswith("## "):
             break
-        if cells(lines[index]) == expected_header:
-            break
-        index += 1
-    if index >= len(lines) or cells(lines[index]) != expected_header:
-        validation.error(
-            f"{DEPENDENCIES_PATH.as_posix()}: review table header must be 'Field | Value'"
-        )
-        return "invalid"
-    index += 1
-    if index >= len(lines):
-        validation.error(f"{DEPENDENCIES_PATH.as_posix()}: review table separator is missing")
-        return "invalid"
-    separator = cells(lines[index])
-    if len(separator) != 2 or not all(re.fullmatch(r":?-{3,}:?", part) for part in separator):
-        validation.error(f"{DEPENDENCIES_PATH.as_posix()}: malformed review table separator")
-        return "invalid"
-    index += 1
+        if not (stripped.startswith("|") and stripped.endswith("|")):
+            if rows:
+                break
+            continue
+        rows.append([part.strip() for part in stripped[1:-1].split("|")])
 
-    values: dict[str, str] = {}
-    while index < len(lines):
-        row_cells = cells(lines[index])
-        if not row_cells:
-            break
-        if len(row_cells) != 2:
-            validation.error(f"{DEPENDENCIES_PATH.as_posix()}: malformed review table row")
-            return "invalid"
-        field, value = row_cells
-        if field in values:
-            validation.error(f"{DEPENDENCIES_PATH.as_posix()}: duplicate review field")
-            return "invalid"
-        values[field] = value
-        index += 1
-    if tuple(values) != REVIEW_FIELDS:
-        missing = [field for field in REVIEW_FIELDS if field not in values]
-        unexpected = [field for field in values if field not in REVIEW_FIELDS]
+    if rows != [
+        ["Field", "Value"],
+        ["---", "---"],
+        *[list(entry) for entry in POLICY_AUTHORITY.items()],
+    ]:
         validation.error(
-            f"{DEPENDENCIES_PATH.as_posix()}: review fields must exactly match the governed schema; "
-            f"missing={missing}, unexpected={unexpected}"
+            f"{DEPENDENCIES_PATH.as_posix()}: owner policy authority table must document "
+            "the exact owner direction and separate technical evidence"
         )
         return "invalid"
-    if values == PENDING_REVIEW:
-        return "pending"
-    if values["Review status"] != "Approved":
-        validation.error(
-            f"{DEPENDENCIES_PATH.as_posix()}: review status must be the exact pending tuple or Approved"
-        )
-        return "invalid"
-
-    placeholders = {
-        "",
-        "n/a",
-        "none",
-        "not recorded",
-        "pending",
-        "tbd",
-        "unknown",
-        "unspecified",
-    }
-    for field in ("Reviewer", "Role"):
-        value = values[field]
-        if value.casefold() in placeholders or len(value) > 200:
-            validation.error(f"{DEPENDENCIES_PATH.as_posix()}: approved {field} is invalid")
-        if value.lstrip().startswith(FORMULA_PREFIXES) or MACHINE_PATH_RE.search(value):
-            validation.error(f"{DEPENDENCIES_PATH.as_posix()}: approved {field} is unsafe")
-    try:
-        dt.date.fromisoformat(values["Review date"])
-    except ValueError:
-        validation.error(f"{DEPENDENCIES_PATH.as_posix()}: approved Review date must be ISO YYYY-MM-DD")
-    if values["Result"] != "Approved without conditions":
-        validation.error(
-            f"{DEPENDENCIES_PATH.as_posix()}: approved Result must be 'Approved without conditions'"
-        )
-    revision = values["Reviewed commit"]
-    reviewed_commit_matrix_digest: str | None = None
-    if not GIT_SHA1_RE.fullmatch(revision):
-        validation.error(f"{DEPENDENCIES_PATH.as_posix()}: Reviewed commit must be 40 lowercase hex characters")
-    elif not _git_commit_exists(validation.root, revision):
-        validation.error(f"{DEPENDENCIES_PATH.as_posix()}: Reviewed commit does not exist in this repository")
-    else:
-        reviewed_commit_matrix_digest = _git_file_digest(
-            validation.root, revision, MATRIX_PATH
-        )
-        if reviewed_commit_matrix_digest is None:
-            validation.error(
-                f"{DEPENDENCIES_PATH.as_posix()}: cannot read the licence matrix at Reviewed commit"
-            )
-    reviewed_matrix = values["Matrix SHA-256"]
-    if not SHA256_RE.fullmatch(reviewed_matrix):
-        validation.error(f"{DEPENDENCIES_PATH.as_posix()}: Matrix SHA-256 must be 64 lowercase hex characters")
-    elif not matrix_digest or reviewed_matrix != matrix_digest:
-        validation.error(
-            f"{DEPENDENCIES_PATH.as_posix()}: approved Matrix SHA-256 digest does not match current matrix"
-        )
-    if (
-        reviewed_commit_matrix_digest is not None
-        and SHA256_RE.fullmatch(reviewed_matrix)
-        and reviewed_commit_matrix_digest != reviewed_matrix
-    ):
-        validation.error(
-            f"{DEPENDENCIES_PATH.as_posix()}: Matrix SHA-256 does not match the matrix at Reviewed commit"
-        )
-    return "approved" if not validation.errors else "invalid"
+    return "policy-established"
 
 
 def _aggregate_digest(items: Iterable[tuple[str, bytes]]) -> str:
@@ -1928,7 +1855,7 @@ def validate_supply_chain(root: Path) -> SupplyChainResult:
             dependency_graph={},
             lock_digest="",
             matrix_digest="",
-            approval_state="invalid",
+            policy_state="invalid",
             errors=("repository root does not exist or cannot be resolved",),
         )
     if not normalized_root.is_dir():
@@ -1938,12 +1865,13 @@ def validate_supply_chain(root: Path) -> SupplyChainResult:
             dependency_graph={},
             lock_digest="",
             matrix_digest="",
-            approval_state="invalid",
+            policy_state="invalid",
             errors=("repository root is not a directory",),
         )
 
     validation = _Validation(normalized_root)
     _record_build_graph_inputs(validation)
+    legal_digest = _record_legal_inputs(validation)
     discovered: list[_DiscoveredComponent] = []
     discovered.extend(_discover_nuget(validation))
     discovered.extend(_discover_pypi(validation))
@@ -1962,7 +1890,7 @@ def validate_supply_chain(root: Path) -> SupplyChainResult:
     matrix, matrix_digest = _load_matrix(validation)
     inventory = _compare_inventory(discovered, matrix, catalog_inputs, validation)
     graph = _build_dependency_graph(inventory, validation)
-    approval_state = _parse_review_table(validation, matrix_digest)
+    policy_state = _parse_policy_authority(validation)
 
     dependency_source_items = [
         (path, data)
@@ -1982,9 +1910,10 @@ def validate_supply_chain(root: Path) -> SupplyChainResult:
         dependency_graph=graph,
         lock_digest=lock_digest,
         matrix_digest=matrix_digest,
-        approval_state=approval_state,
+        policy_state=policy_state,
         errors=tuple(validation.errors),
         input_digests=input_digests,
+        legal_digest=legal_digest,
     )
 
 
@@ -2114,11 +2043,20 @@ def build_cyclonedx(
     _validate_output_metadata(product_version, source_revision)
     if source_revision is not None:
         _verify_source_revision(result, source_revision)
+    validation = _Validation(result.root)
+    license_bytes = validation.read_bytes(
+        result.root / PRODUCT_LICENSE_PATH, maximum=MAX_DOCUMENT_BYTES
+    )
+    if license_bytes is None or hashlib.sha256(license_bytes).hexdigest() != dict(
+        result.input_digests
+    ).get(PRODUCT_LICENSE_PATH.as_posix()):
+        raise ValueError("canonical first-party licence changed after validation")
     root_ref = "urn:thirdlife:product:setup-core"
     metadata_properties = {
         "thirdlife:dependency-input-sha256": result.lock_digest,
         "thirdlife:license-matrix-sha256": result.matrix_digest,
-        "thirdlife:license-review-status": result.approval_state,
+        "thirdlife:license-policy-status": result.policy_state,
+        "thirdlife:legal-manifest-sha256": result.legal_digest,
     }
     for path, digest in result.input_digests:
         metadata_properties[f"thirdlife:input-sha256:{path}"] = digest
@@ -2149,6 +2087,26 @@ def build_cyclonedx(
                 "bom-ref": root_ref,
                 "name": "ThirdLife Setup Core",
                 "version": product_version,
+                "publisher": POLICY_AUTHORITY["Owner/licensor"],
+                "licenses": [
+                    {
+                        "license": {
+                            "name": PRODUCT_LICENSE_NAME,
+                            "text": {
+                                "contentType": "text/plain",
+                                "encoding": "base64",
+                                "content": base64.b64encode(license_bytes).decode("ascii"),
+                            },
+                        },
+                    },
+                ],
+                "properties": [
+                    {"name": "thirdlife:license:source", "value": PRODUCT_LICENSE_PATH.as_posix()},
+                    {"name": "thirdlife:trace:scope", "value": "Protected TRACE design expression in the separately governed asset schedule"},
+                    {"name": "thirdlife:trace:asset-schedule", "value": "legal/TRACE-ASSET-SCHEDULE.json"},
+                    {"name": "thirdlife:trace:terms", "value": "legal/TRACE-RIGHTS-AND-USE-TERMS-v1.1.txt"},
+                    {"name": "thirdlife:trace:addendum", "value": "legal/TRACE-THIRDLIFE-ADDENDUM-v1.0.txt"},
+                ],
             },
             "properties": [
                 {"name": name, "value": value}
@@ -2233,7 +2191,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         print(
             "Supply-chain validation passed: "
             f"components={len(result.inventory)}; "
-            f"review={result.approval_state}; "
+            f"policy={result.policy_state}; "
             f"input_sha256={result.lock_digest}; "
             f"matrix_sha256={result.matrix_digest}"
         )
@@ -2250,7 +2208,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         return 1
     print(
         f"Wrote CycloneDX 1.6 SBOM: {destination}; "
-        f"components={len(result.inventory)}; review={result.approval_state}"
+        f"components={len(result.inventory)}; policy={result.policy_state}"
     )
     return 0
 

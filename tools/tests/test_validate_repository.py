@@ -36,11 +36,10 @@ def approval_evidence(matrix_digest: str) -> dict[str, str]:
     }
 
 
-class SupplyChainApprovalGovernanceTests(unittest.TestCase):
+class SupplyChainHistoricalGovernanceTests(unittest.TestCase):
     def validate(
         self,
         *,
-        approval_state: str,
         evidence: list[dict[str, str]],
         status: str = "done",
     ) -> validate_repository.Validation:
@@ -67,7 +66,7 @@ class SupplyChainApprovalGovernanceTests(unittest.TestCase):
                 dependency_graph={},
                 lock_digest="c" * 64,
                 matrix_digest=CURRENT_DIGEST,
-                approval_state=approval_state,
+                policy_state="policy-established",
                 errors=(),
             )
             validation = validate_repository.Validation()
@@ -82,17 +81,15 @@ class SupplyChainApprovalGovernanceTests(unittest.TestCase):
                 validate_repository.validate_supply_chain_contract(validation)
             return validation
 
-    def test_pending_current_matrix_allows_digest_bound_historical_approval(self) -> None:
+    def test_preserves_digest_bound_historical_approval(self) -> None:
         validation = self.validate(
-            approval_state="pending",
             evidence=[approval_evidence(HISTORICAL_DIGEST)],
         )
 
         self.assertEqual(validation.errors, [])
 
-    def test_pending_current_matrix_rejects_current_digest_approval_claim(self) -> None:
+    def test_owner_policy_is_not_personal_approval_of_current_digest(self) -> None:
         validation = self.validate(
-            approval_state="pending",
             evidence=[
                 approval_evidence(HISTORICAL_DIGEST),
                 approval_evidence(CURRENT_DIGEST),
@@ -101,18 +98,18 @@ class SupplyChainApprovalGovernanceTests(unittest.TestCase):
 
         self.assertTrue(
             any(
-                "current matrix while the governed review is Pending" in error
+                "cannot represent owner policy as personal approval" in error
                 for error in validation.errors
             ),
             validation.errors,
         )
 
-    def test_pending_done_task_requires_digest_bound_historical_approval(self) -> None:
-        validation = self.validate(approval_state="pending", evidence=[])
+    def test_done_historical_task_requires_digest_bound_historical_record(self) -> None:
+        validation = self.validate(evidence=[])
 
         self.assertTrue(
             any(
-                "requires prior named human licence/rights approval" in error
+                "requires its preserved named historical review" in error
                 for error in validation.errors
             ),
             validation.errors,
@@ -122,37 +119,12 @@ class SupplyChainApprovalGovernanceTests(unittest.TestCase):
         evidence = approval_evidence(HISTORICAL_DIGEST)
         evidence["reference"] = "reviewed commit " + "d" * 40
 
-        validation = self.validate(approval_state="pending", evidence=[evidence])
+        validation = self.validate(evidence=[evidence])
 
         self.assertTrue(
             any("must bind an exact matrix SHA-256" in error for error in validation.errors),
             validation.errors,
         )
-
-    def test_approved_current_matrix_rejects_historical_only_evidence(self) -> None:
-        validation = self.validate(
-            approval_state="approved",
-            evidence=[approval_evidence(HISTORICAL_DIGEST)],
-        )
-
-        self.assertTrue(
-            any(
-                "approved review evidence must bind" in error
-                for error in validation.errors
-            ),
-            validation.errors,
-        )
-
-    def test_approved_current_matrix_accepts_current_digest_evidence(self) -> None:
-        validation = self.validate(
-            approval_state="approved",
-            evidence=[
-                approval_evidence(HISTORICAL_DIGEST),
-                approval_evidence(CURRENT_DIGEST),
-            ],
-        )
-
-        self.assertEqual(validation.errors, [])
 
 
 class ProjectReferenceLockTests(unittest.TestCase):

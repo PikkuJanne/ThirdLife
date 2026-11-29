@@ -1,0 +1,176 @@
+THIRDLIFE FREE USE LICENCE
+Version 1.0 - 29 November 2026
+Licensor and official publisher: Janne Vuorela
+Licence identifier: LicenseRef-ThirdLife-Free-Use-1.0
+
+Copyright (c) 2026 Janne Vuorela in the original ThirdLife material owned or
+controlled by him. Other identified authors retain their respective rights.
+All rights reserved except the permissions expressly granted below or under
+another applicable permission or law.
+
+1. Covered material and ownership
+
+This licence applies to the original ThirdLife Setup Core code, build scripts,
+schemas, fixtures and accompanying ordinary product documentation supplied
+with this licence, to the extent Janne Vuorela owns or controls the necessary
+rights. It grants use permissions; it does not transfer ownership. It applies
+to source and compiled forms within the scope set out below.
+
+Separately identified TRACE design-system materials and protected visual
+expression are covered by TRACE-RIGHTS-AND-USE-TERMS-v1.1.txt and
+TRACE-THIRDLIFE-ADDENDUM-v1.0.txt. Third-party components and material already
+validly licensed on other terms retain those terms. LICENSING-SCOPE.txt and
+the accompanying notices identify these boundaries. This licence does not
+apply its restrictions to those separately licensed elements.
+
+2. Free application use
+
+Every lawful recipient is granted a worldwide, nonexclusive, royalty-free
+permission to install, run, display and use ThirdLife on any number of devices
+for personal, educational, nonprofit, public-sector and commercial purposes.
+This includes professional and paid refurbishment, repair, support, training
+and managed deployment work, and providing recipients with prepared devices.
+
+You may make copies and backups reasonably needed for that use, deploy the
+application within your organisation, and provide an unchanged official copy
+to the recipient of a device you prepare, subject to section 4.
+
+No ThirdLife account, registration, email submission, licence key, activation,
+subscription, payment, paid feature unlock, periodic entitlement check,
+licensing-server connection or expiry date is required. No personal data or
+mandatory feedback is consideration for this permission. Windows and other
+third-party products remain subject to their own applicable terms.
+
+3. Source inspection, local builds and private changes
+
+Where ThirdLife source is supplied, you may download, copy, inspect, study,
+test and build it, and modify it for your own use or internal use within your
+organisation, including commercial internal use. You may engage a service
+provider to perform that work on your behalf. That provider may access and
+modify the source for the engagement and supply the result to you; the result
+remains within this permitted use and is not a general distribution grant.
+
+Private modifications to embedded TRACE for that same permitted use are
+covered by the ThirdLife TRACE addendum. Keep relevant notices, distinguish
+your changes from an official release, and preserve third-party rights.
+
+You may submit relevant patches, examples and bug reports to the official
+ThirdLife project. You may publish source changes and patches in public forks
+on the official project's hosting service to prepare, discuss and submit
+those contributions. This permission covers copying and publication reasonably
+needed for that workflow; it does not grant general distribution of modified
+application packages or unrelated products. Hosting-platform permissions
+already validly granted remain unaffected.
+
+This is a source-available free-use licence, not a general open-source licence.
+Except for the permissions expressly stated here, earlier licences and law,
+it does not grant permission to publish or distribute modified ThirdLife
+products, reuse protected original ThirdLife code in unrelated products,
+sublicense that code under another licence, or distribute standalone copies
+of the source outside the permitted hosting and contribution workflow.
+
+4. Sharing official copies and preinstalled devices
+
+You may redistribute an unchanged official ThirdLife installer or application
+distribution, including on installation media, through an organisation's
+deployment system, or preinstalled on a donated or sold device. Include this
+licence, the free-use policy, the applicable TRACE notices and all required
+third-party notices. Do not charge a licence fee or access fee for ThirdLife
+itself or add a registration, activation or expiry condition to its use.
+Each recipient receives the permissions in these terms directly.
+
+Normal installation, supported configuration, application-created job data,
+and official updates do not make a preinstalled copy a modified product for
+this section. Do not include another person's job data or credentials merely
+because the application is redistributed; the product's privacy and export
+controls remain applicable. An installation medium may contain other clearly
+separate products governed by their own terms.
+
+You may charge for devices, your labour, installation, support, training or
+other separate services, including optional hosting services. Such a charge
+must not be a licence or access fee for ThirdLife alone. Make clear that
+ThirdLife itself is free and that the charge is for the separate product or
+service; do not require recipients to buy or renew such a service to continue
+using a copy they have received.
+This section does not restrict charges permitted for independently licensed
+MIT, Apache or other material under its own licence.
+
+An authorised unchanged copy may retain its official name and identifying
+material. Do not present a modified or unrelated product as an official
+ThirdLife release or claim endorsement without permission.
+
+5. Reports, guides, screenshots and other output
+
+This licence claims no rights in your inputs, personal information or
+independently created output. To the extent permission in ThirdLife's own
+report templates or embedded explanatory text is needed, you may use, copy,
+edit, print, distribute and commercially use reports, recipient guides and
+other ordinary outputs produced by the application. No added attribution,
+watermark, licence fee or registration is imposed merely by that processing.
+Rights in third-party content and applicable privacy duties remain intact.
+
+You may show the interface in screenshots, recordings and reasonable excerpts
+for support, testing, accessibility work, teaching, criticism, reviews and
+truthful reporting, including commercial publication. Cropping, annotation,
+resizing and redaction for those purposes are permitted. No favourable review
+or approval is required, and no endorsement is implied.
+
+6. Earlier permissions, third parties and mandatory rights
+
+Nothing here withdraws or narrows a permission previously validly granted for
+any material, including MIT-covered material and substantial portions of it.
+Renaming, recolouring, recompiling or repackaging does not erase those rights.
+In a conflict, the applicable earlier or third-party permission prevails for
+the material it covers. Preserve its required notices and conditions.
+
+Nothing here restricts ideas, functionality, facts, individual colour or
+spacing values, standard syntax or other unprotected elements, or independently
+created material. Nothing limits a mandatory statutory exception, including
+necessary software backups, observation, study, testing and interoperability
+decompilation where their legal conditions apply. Applicable component
+replacement, relinking and debugging rights remain intact. There is no blanket
+ban on reverse engineering or security inspection.
+
+7. Names and identification
+
+Janne Vuorela reserves the naming, trademark and other identification rights
+he actually holds in ThirdLife and TRACE. This is not a claim that either name
+or a logo is registered or exclusively protected in every jurisdiction.
+Truthful reference, attribution, comparison, criticism and uses allowed by law
+remain permitted. This section does not create rights over an otherwise
+unprotected name, style or expression.
+
+8. Duration and future official releases
+
+The permissions granted for a lawfully obtained copy continue for the duration
+of the applicable rights. While used within their scope, they are irrevocable
+and cannot be converted into a paid, registered, activated or time-limited
+permission by a later notice. Existing copies do not require periodic renewal.
+
+THIRDLIFE-FREE-USE-POLICY.txt records the continuing commitment that future
+official releases under Janne Vuorela's control remain free for every user and
+without registration or paid feature unlocks. This does not promise perpetual
+hosting, maintenance, support, new versions or compatibility with every future
+operating system. Arrangements made by Janne to transfer control must expressly
+preserve that policy; this statement alone does not purport to bind every
+possible successor's independently created future work.
+
+An act outside a granted permission is assessed under the applicable law. It
+does not create a subscription, contractual penalty, indemnity obligation or
+right to remotely disable ordinary application use.
+
+9. Legal effect and further permissions
+
+This document grants copyright permissions within its stated scope. Merely
+reading it, viewing public material, or using material under another valid
+permission does not create an additional contractual non-use promise.
+
+These terms introduce no blanket exclusion of statutory liability or
+mandatory consumer rights, no contractual penalty, and no exclusive court
+clause. Applicable law determines remedies and any liability. No safety,
+fitness, support or release-certification promise is created by this licence.
+
+You may copy these terms and the accompanying notices with material you are
+permitted to distribute. For additional permissions, use the current official
+ThirdLife project contact route to Janne Vuorela. No contact or approval is
+required for uses already permitted here, by another licence or by law.

@@ -1,0 +1,34 @@
+THIRDLIFE SETUP CORE - LICENCES
+
+Official publisher: Janne Vuorela
+
+ThirdLife is free to install and use for personal, educational, nonprofit,
+public-sector and commercial purposes, on any number of devices. No ThirdLife
+account, registration, licence key, activation, subscription or paid feature
+unlock is required. Your right to continue using an acquired copy is not
+time-limited and does not depend on renewal.
+
+Janne Vuorela retains his rights in ThirdLife and TRACE. ThirdLife's original
+code uses the ThirdLife Free Use Licence 1.0. Its source may be inspected,
+built and privately modified within that licence. There is no general grant
+to publish modified products or reuse protected source in unrelated software.
+
+You may share unchanged official copies with their notices, deploy them in
+your organisation and provide them on prepared devices without a software
+licence fee. Selling hardware and charging for separate labour or services
+is permitted. Users can keep using their copy without buying those services.
+
+TRACE's identified protected material has separate terms. Those terms permit
+normal ThirdLife use, permitted private changes, reports, screenshots,
+tutorials and reviews. They do not generally release the standalone design
+system for reuse in other products. Earlier valid permissions remain intact.
+
+Third-party components retain their own licences. Reports and recipient
+guides are not subject to a new fee, watermark or attribution merely because
+ThirdLife produced them. Applicable privacy and third-party content rights
+remain. Windows licensing and the app's action-specific safety checks still
+apply.
+
+The complete licence, TRACE terms, free-use policy and third-party notices
+are available locally with this installation. This summary does not narrow
+the permissions in those documents, earlier licences or applicable law.

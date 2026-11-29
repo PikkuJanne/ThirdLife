@@ -1,0 +1,298 @@
+{
+  "schema_version": 1,
+  "purpose": "Inventory of protected TRACE expression as incorporated into ThirdLife. A scheduled mixed file is not a blanket rights claim over its program logic, standard syntax or unprotected elements.",
+  "repository": "PikkuJanne/ThirdLife",
+  "reviewed_baseline": "12db0076fe4225504810f39de0bc0e0147edf63b",
+  "policy_source": {
+    "name": "ThirdLife-TRACE-Licensing-Implementation-v1.0.zip",
+    "sha256": "b216c9b8d28ea7daed2fd76b2b2ef4aa55bb06a1d9c82082a2f395f087ab1602",
+    "date": "2026-11-29"
+  },
+  "owner_and_licensor": "Janne Vuorela, for rights he owns or controls",
+  "applicable_terms": {
+    "protected_trace_expression": [
+      "TRACE-RIGHTS-AND-USE-TERMS-v1.1.txt",
+      "TRACE-THIRDLIFE-ADDENDUM-v1.0.txt"
+    ],
+    "original_first_party_program_expression": "LICENSE.txt",
+    "earlier_permissions": "PRIOR-PERMISSIONS.json",
+    "third_party_material": "THIRD-PARTY-NOTICES.txt"
+  },
+  "sha256_basis": "Exact canonical Git blob bytes under repository attributes. Checkout line endings may differ. The baseline SHA-256 identifies the owner bundle's audited bytes; the current SHA-256 identifies bytes at licensing cutover.",
+  "provenance": {
+    "trace_version": "TRACE Design System 1.0 with licensing overlay 1.1",
+    "trace_original_archive": "TRACE-Design-System-v1.0-licensing-v1.1.zip",
+    "trace_original_archive_sha256": "39ba191b9732e48c5ef5402743ec55a9016435d05d0d7daf44c4c61fe7fdce8d",
+    "authorized_thirdlife_design_archives": [
+      {
+        "file_name": "ThirdLife-TRACE-Codex-Build-Bundle-v1.0.zip",
+        "sha256": "208a66318530583f65c64d8e4e2e97e69273b96560b22ad3c16819dcdfb642b9"
+      },
+      {
+        "file_name": "ThirdLife-TRACE-Redesign-v1.0.zip",
+        "sha256": "90adcb5a26bf7a10019b76ef0379287e1c8ec0d3ce76c5058e6ccc76e571433f"
+      }
+    ],
+    "native_integration": "https://github.com/PikkuJanne/ThirdLife/commit/0c0b22b989592540523e16c696fa888fcfcf1d7d",
+    "integration_evidence": "https://github.com/PikkuJanne/ThirdLife/blob/12db0076fe4225504810f39de0bc0e0147edf63b/artifacts/evidence/TL-0413/report.md",
+    "exact_original_kit_whole_file_matches_observed": 0,
+    "limits": "Hashes, dates and Git names identify source records. They do not establish human authorship, originality, an assignment, independent creation, publication dates or absence of earlier permission. No separate human originality determination is recorded."
+  },
+  "exclusions": [
+    "valid earlier grants including incorporated MIT material",
+    "third-party components and attribution",
+    "ideas, functionality, general style, individual colours and ordinary metrics",
+    "mandatory statutory permissions",
+    "independent work and rights not owned or controlled by the licensor",
+    "Segoe UI, Consolas, SystemFonts and SystemColors are operating-system resources. Neither font binaries nor the design/reference PDFs with embedded DejaVu/Bitstream subsets ship in the native package."
+  ],
+  "assets": [
+    {
+      "path": "src/ThirdLife.UI/App.xaml",
+      "sha256": "f45b225d0a28902020ff9c238638b0e545758055ac87d1bd969c738db894d1f1",
+      "bytes": 690,
+      "baseline_sha256": "f45b225d0a28902020ff9c238638b0e545758055ac87d1bd969c738db894d1f1",
+      "source": "https://github.com/PikkuJanne/ThirdLife/blob/0c0b22b989592540523e16c696fa888fcfcf1d7d/src/ThirdLife.UI/App.xaml",
+      "scope": "Composition of the TRACE resource dictionaries.",
+      "prior_permission_finding": "Earlier valid permissions remain effective. Protected MIT derivation in this file was not established by the reviewed comparison.",
+      "origin": {
+        "version": "ThirdLife native TRACE integration of the v1.0 design",
+        "relationship": "Local WPF implementation or adaptation introduced or changed in the recorded integration. No exact whole-file source-kit match was recorded and later edits retain their own provenance."
+      }
+    },
+    {
+      "path": "src/ThirdLife.UI/Features/Disposition/PolicyDispositionView.xaml",
+      "sha256": "14e47bf4538a5455c6dc86f48ab348c1f4b9e5797addb144796da4f2320fa387",
+      "bytes": 4490,
+      "baseline_sha256": "14e47bf4538a5455c6dc86f48ab348c1f4b9e5797addb144796da4f2320fa387",
+      "source": "https://github.com/PikkuJanne/ThirdLife/blob/0c0b22b989592540523e16c696fa888fcfcf1d7d/src/ThirdLife.UI/Features/Disposition/PolicyDispositionView.xaml",
+      "scope": "TRACE presentation of policy disposition, rule details and review.",
+      "prior_permission_finding": "Earlier valid permissions remain effective. Protected MIT derivation in this file was not established by the reviewed comparison.",
+      "origin": {
+        "version": "ThirdLife native TRACE integration of the v1.0 design",
+        "relationship": "Local WPF implementation or adaptation introduced or changed in the recorded integration. No exact whole-file source-kit match was recorded and later edits retain their own provenance."
+      }
+    },
+    {
+      "path": "src/ThirdLife.UI/Features/Disposition/RepairWorkflowView.xaml",
+      "sha256": "f17fad0c2e3ee6a7b1131268c361f0d811906238300960496d0bc3a856fb2540",
+      "bytes": 5117,
+      "baseline_sha256": "f17fad0c2e3ee6a7b1131268c361f0d811906238300960496d0bc3a856fb2540",
+      "source": "https://github.com/PikkuJanne/ThirdLife/blob/0c0b22b989592540523e16c696fa888fcfcf1d7d/src/ThirdLife.UI/Features/Disposition/RepairWorkflowView.xaml",
+      "scope": "TRACE layout of repair cards, their states and controls.",
+      "prior_permission_finding": "Earlier valid permissions remain effective. Protected MIT derivation in this file was not established by the reviewed comparison.",
+      "origin": {
+        "version": "ThirdLife native TRACE integration of the v1.0 design",
+        "relationship": "Local WPF implementation or adaptation introduced or changed in the recorded integration. No exact whole-file source-kit match was recorded and later edits retain their own provenance."
+      }
+    },
+    {
+      "path": "src/ThirdLife.UI/Features/ManualTests/AuditWorkspaceView.xaml",
+      "sha256": "59f1e0f44919b4c36ff390f334202f614abb59708e92b0e33acad90809e5227f",
+      "bytes": 52137,
+      "baseline_sha256": "59f1e0f44919b4c36ff390f334202f614abb59708e92b0e33acad90809e5227f",
+      "source": "https://github.com/PikkuJanne/ThirdLife/blob/0c0b22b989592540523e16c696fa888fcfcf1d7d/src/ThirdLife.UI/Features/ManualTests/AuditWorkspaceView.xaml",
+      "scope": "TRACE layouts and evidence presentation for Intake, Inspect and Handover.",
+      "prior_permission_finding": "Earlier valid permissions remain effective. Protected MIT derivation in this file was not established by the reviewed comparison.",
+      "origin": {
+        "version": "ThirdLife native TRACE integration of the v1.0 design",
+        "relationship": "Local WPF implementation or adaptation introduced or changed in the recorded integration. No exact whole-file source-kit match was recorded and later edits retain their own provenance."
+      }
+    },
+    {
+      "path": "src/ThirdLife.UI/Features/PlanReview/PackageVerificationView.xaml",
+      "sha256": "6cecddc605f0207f13e7f0be7f6e38f0e2fa76219809fc5ae9383242d65bd163",
+      "bytes": 17483,
+      "baseline_sha256": "6cecddc605f0207f13e7f0be7f6e38f0e2fa76219809fc5ae9383242d65bd163",
+      "source": "https://github.com/PikkuJanne/ThirdLife/blob/0c0b22b989592540523e16c696fa888fcfcf1d7d/src/ThirdLife.UI/Features/PlanReview/PackageVerificationView.xaml",
+      "scope": "TRACE Verify layout and status presentation.",
+      "prior_permission_finding": "Earlier valid permissions remain effective. Protected MIT derivation in this file was not established by the reviewed comparison.",
+      "origin": {
+        "version": "ThirdLife native TRACE integration of the v1.0 design",
+        "relationship": "Local WPF implementation or adaptation introduced or changed in the recorded integration. No exact whole-file source-kit match was recorded and later edits retain their own provenance."
+      }
+    },
+    {
+      "path": "src/ThirdLife.UI/Features/PlanReview/PlanReviewView.xaml",
+      "sha256": "7a38c141d61f829fc1cd155e4f51c32a781f935204fc4ff499f9900177411bdd",
+      "bytes": 20828,
+      "baseline_sha256": "7a38c141d61f829fc1cd155e4f51c32a781f935204fc4ff499f9900177411bdd",
+      "source": "https://github.com/PikkuJanne/ThirdLife/blob/0c0b22b989592540523e16c696fa888fcfcf1d7d/src/ThirdLife.UI/Features/PlanReview/PlanReviewView.xaml",
+      "scope": "TRACE Prepare layout and plan/approval presentation.",
+      "prior_permission_finding": "Earlier valid permissions remain effective. Protected MIT derivation in this file was not established by the reviewed comparison.",
+      "origin": {
+        "version": "ThirdLife native TRACE integration of the v1.0 design",
+        "relationship": "Local WPF implementation or adaptation introduced or changed in the recorded integration. No exact whole-file source-kit match was recorded and later edits retain their own provenance."
+      }
+    },
+    {
+      "path": "src/ThirdLife.UI/Features/Recovery/RebootRecoveryView.xaml",
+      "sha256": "e60b30980a7082ad8ca4b5b6e7c12b1b988c73d1b07affe1581d5e890f05c062",
+      "bytes": 2237,
+      "baseline_sha256": "e60b30980a7082ad8ca4b5b6e7c12b1b988c73d1b07affe1581d5e890f05c062",
+      "source": "https://github.com/PikkuJanne/ThirdLife/blob/0c0b22b989592540523e16c696fa888fcfcf1d7d/src/ThirdLife.UI/Features/Recovery/RebootRecoveryView.xaml",
+      "scope": "TRACE styling in reboot recovery presentation.",
+      "prior_permission_finding": "Earlier valid permissions remain effective. Protected MIT derivation in this file was not established by the reviewed comparison.",
+      "origin": {
+        "version": "ThirdLife native TRACE integration of the v1.0 design",
+        "relationship": "Local WPF implementation or adaptation introduced or changed in the recorded integration. No exact whole-file source-kit match was recorded and later edits retain their own provenance."
+      }
+    },
+    {
+      "path": "src/ThirdLife.UI/MainWindow.xaml",
+      "sha256": "63b07d298a4a1a884e14e43ac2c9b673a0d1a2600eb29b91a6e4f2e8c32143a5",
+      "bytes": 6702,
+      "baseline_sha256": "7c5e96a6d5c230f1e4d7bd32f0265ccdca2819184c02d52a4c978cca57835e60",
+      "source": "https://github.com/PikkuJanne/ThirdLife/blob/0c0b22b989592540523e16c696fa888fcfcf1d7d/src/ThirdLife.UI/MainWindow.xaml",
+      "scope": "TRACE shell branding, responsive workflow rail, stage presentation and resource bindings.",
+      "prior_permission_finding": "Earlier valid permissions remain effective. Protected MIT derivation in this file was not established by the reviewed comparison.",
+      "origin": {
+        "version": "ThirdLife native TRACE integration of the v1.0 design",
+        "relationship": "Local WPF implementation or adaptation introduced or changed in the recorded integration. No exact whole-file source-kit match was recorded and later edits retain their own provenance."
+      }
+    },
+    {
+      "path": "src/ThirdLife.UI/MainWindow.xaml.cs",
+      "sha256": "fa4a8a3a77cdd5fde73e8863eb235870f91ff57ba256c1e70bceb827b9f114f4",
+      "bytes": 8134,
+      "baseline_sha256": "8e2dda14a0cb126678655fdbd53560ce829aeacfe85eb3c569b3a17b854ec34d",
+      "source": "https://github.com/PikkuJanne/ThirdLife/blob/0c0b22b989592540523e16c696fa888fcfcf1d7d/src/ThirdLife.UI/MainWindow.xaml.cs",
+      "scope": "Binding and selection of TRACE appearance in the shell. Ordinary workflow, commands and new licensing controls follow the application licence where applicable.",
+      "prior_permission_finding": "Earlier valid permissions remain effective. Protected MIT derivation in this file was not established by the reviewed comparison.",
+      "origin": {
+        "version": "ThirdLife native TRACE integration of the v1.0 design",
+        "relationship": "Local WPF implementation or adaptation introduced or changed in the recorded integration. No exact whole-file source-kit match was recorded and later edits retain their own provenance."
+      }
+    },
+    {
+      "path": "src/ThirdLife.UI/Themes/Trace.Controls.xaml",
+      "sha256": "aed2fd4788542704192f7c080fb7e71a20ad1f020b1e3f249df5d292b5513c48",
+      "bytes": 44684,
+      "baseline_sha256": "aed2fd4788542704192f7c080fb7e71a20ad1f020b1e3f249df5d292b5513c48",
+      "source": "https://github.com/PikkuJanne/ThirdLife/blob/0c0b22b989592540523e16c696fa888fcfcf1d7d/src/ThirdLife.UI/Themes/Trace.Controls.xaml",
+      "scope": "WPF templates and styles implementing TRACE control and state presentation.",
+      "prior_permission_finding": "Earlier valid permissions remain effective. Protected MIT derivation in this file was not established by the reviewed comparison.",
+      "origin": {
+        "version": "ThirdLife native TRACE integration of the v1.0 design",
+        "relationship": "Local WPF implementation or adaptation introduced or changed in the recorded integration. No exact whole-file source-kit match was recorded and later edits retain their own provenance."
+      }
+    },
+    {
+      "path": "src/ThirdLife.UI/Themes/Trace.Dark.xaml",
+      "sha256": "a6d389026371281204ab28a5c2182fe3e5c03ab5baedb2a89741643e9e74f38a",
+      "bytes": 2354,
+      "baseline_sha256": "a6d389026371281204ab28a5c2182fe3e5c03ab5baedb2a89741643e9e74f38a",
+      "source": "https://github.com/PikkuJanne/ThirdLife/blob/0c0b22b989592540523e16c696fa888fcfcf1d7d/src/ThirdLife.UI/Themes/Trace.Dark.xaml",
+      "scope": "Compiled adaptation of the TRACE v1.0 dark dictionary.",
+      "prior_permission_finding": "Earlier valid permissions remain effective. Protected MIT derivation in this file was not established by the reviewed comparison.",
+      "origin": {
+        "source_archives": [
+          "ThirdLife-TRACE-Codex-Build-Bundle-v1.0.zip",
+          "ThirdLife-TRACE-Redesign-v1.0.zip"
+        ],
+        "archive_member": "native/Trace.Dark.xaml",
+        "original_member_sha256": "204dd69b372b09c201f51d3eb6f09468f2ad0dc27760a15c04b83cb9ed4b7fb0",
+        "relationship": "Current XAML is derived directly from the owner-authorised ThirdLife v1.0 native adapter in both preserved design ZIPs; only XML comments changed. Token/metric mappings below separately show underlying TRACE values. No MIT grant was found in these source archives.",
+        "original_kit_member": "tokens/trace.tokens.json",
+        "original_kit_member_sha256": "8a1206d372c00b7b51884df6115e337ce5050d01870af8eb974d192c7a28d365"
+      }
+    },
+    {
+      "path": "src/ThirdLife.UI/Themes/Trace.HighContrast.xaml",
+      "sha256": "8feccab4511816989375962f9575eab332f9c2d3d661a916ba5a54c3cfcab6fc",
+      "bytes": 3788,
+      "baseline_sha256": "8feccab4511816989375962f9575eab332f9c2d3d661a916ba5a54c3cfcab6fc",
+      "source": "https://github.com/PikkuJanne/ThirdLife/blob/0c0b22b989592540523e16c696fa888fcfcf1d7d/src/ThirdLife.UI/Themes/Trace.HighContrast.xaml",
+      "scope": "Compiled adaptation of the TRACE v1.0 high-contrast dictionary. Windows SystemColors are supplied by the operating system.",
+      "prior_permission_finding": "Earlier valid permissions remain effective. Protected MIT derivation in this file was not established by the reviewed comparison.",
+      "origin": {
+        "source_archives": [
+          "ThirdLife-TRACE-Codex-Build-Bundle-v1.0.zip",
+          "ThirdLife-TRACE-Redesign-v1.0.zip"
+        ],
+        "archive_member": "native/Trace.HighContrast.xaml",
+        "original_member_sha256": "ea2e29ee699af0f7e808391494933fbd4498c89df9727a0b24704bb95989062d",
+        "relationship": "Current XAML is derived directly from the owner-authorised ThirdLife v1.0 native adapter in both preserved design ZIPs; only XML comments changed. Token/metric mappings below separately show underlying TRACE values. No MIT grant was found in these source archives."
+      }
+    },
+    {
+      "path": "src/ThirdLife.UI/Themes/Trace.Light.xaml",
+      "sha256": "e1f89f17c0cdc41e8167b7a6013fa11908f9e6862a50b621d575f793b3a1c3f4",
+      "bytes": 2355,
+      "baseline_sha256": "e1f89f17c0cdc41e8167b7a6013fa11908f9e6862a50b621d575f793b3a1c3f4",
+      "source": "https://github.com/PikkuJanne/ThirdLife/blob/0c0b22b989592540523e16c696fa888fcfcf1d7d/src/ThirdLife.UI/Themes/Trace.Light.xaml",
+      "scope": "Compiled adaptation of the TRACE v1.0 light dictionary.",
+      "prior_permission_finding": "Earlier valid permissions remain effective. Protected MIT derivation in this file was not established by the reviewed comparison.",
+      "origin": {
+        "source_archives": [
+          "ThirdLife-TRACE-Codex-Build-Bundle-v1.0.zip",
+          "ThirdLife-TRACE-Redesign-v1.0.zip"
+        ],
+        "archive_member": "native/Trace.Light.xaml",
+        "original_member_sha256": "d416b5a3685b3a6936105225f7bc5aeae4b8b7d2567865c3595f50c0063080a4",
+        "relationship": "Current XAML is derived directly from the owner-authorised ThirdLife v1.0 native adapter in both preserved design ZIPs; only XML comments changed. Token/metric mappings below separately show underlying TRACE values. No MIT grant was found in these source archives.",
+        "original_kit_member": "tokens/trace.tokens.json",
+        "original_kit_member_sha256": "8a1206d372c00b7b51884df6115e337ce5050d01870af8eb974d192c7a28d365"
+      }
+    },
+    {
+      "path": "src/ThirdLife.UI/Themes/Trace.Metrics.xaml",
+      "sha256": "385857e65b8240871bfaf40b61dc7838502d3b48fbec5059d5f73787dfb296b5",
+      "bytes": 4121,
+      "baseline_sha256": "385857e65b8240871bfaf40b61dc7838502d3b48fbec5059d5f73787dfb296b5",
+      "source": "https://github.com/PikkuJanne/ThirdLife/blob/0c0b22b989592540523e16c696fa888fcfcf1d7d/src/ThirdLife.UI/Themes/Trace.Metrics.xaml",
+      "scope": "Compiled adaptation of the TRACE v1.0 type, spacing and shape dictionary. System fonts and individual numeric values are outside the claim.",
+      "prior_permission_finding": "Earlier valid permissions remain effective. Protected MIT derivation in this file was not established by the reviewed comparison.",
+      "origin": {
+        "source_archives": [
+          "ThirdLife-TRACE-Codex-Build-Bundle-v1.0.zip",
+          "ThirdLife-TRACE-Redesign-v1.0.zip"
+        ],
+        "archive_member": "native/Trace.Metrics.xaml",
+        "original_member_sha256": "b187f8c474e633fcb118373e29b1fd0b6d4eb34e874aa5afe24122777b227d20",
+        "relationship": "Current XAML is derived directly from the owner-authorised ThirdLife v1.0 native adapter in both preserved design ZIPs; only XML comments changed. Token/metric mappings below separately show underlying TRACE values. No MIT grant was found in these source archives.",
+        "original_kit_member": "tokens/trace.tokens.json",
+        "original_kit_member_sha256": "8a1206d372c00b7b51884df6115e337ce5050d01870af8eb974d192c7a28d365"
+      }
+    },
+    {
+      "path": "src/ThirdLife.UI/Themes/TraceAppearance.cs",
+      "sha256": "4511b3bbaffde14d63a88a3219296beabfad392d2f27fcad35b7e869c7bf4fb9",
+      "bytes": 4379,
+      "baseline_sha256": "4511b3bbaffde14d63a88a3219296beabfad392d2f27fcad35b7e869c7bf4fb9",
+      "source": "https://github.com/PikkuJanne/ThirdLife/blob/0c0b22b989592540523e16c696fa888fcfcf1d7d/src/ThirdLife.UI/Themes/TraceAppearance.cs",
+      "scope": "Supporting WPF binding for TRACE appearance. System setting detection and theme-switching functionality are outside the claim.",
+      "prior_permission_finding": "Earlier valid permissions remain effective. Protected MIT derivation in this file was not established by the reviewed comparison.",
+      "origin": {
+        "version": "ThirdLife native TRACE integration of the v1.0 design",
+        "relationship": "Local WPF implementation or adaptation introduced or changed in the recorded integration. No exact whole-file source-kit match was recorded and later edits retain their own provenance."
+      }
+    },
+    {
+      "path": "src/ThirdLife.UI/Themes/TraceNotice.xaml",
+      "sha256": "b0178bc11fa7c1bce12140d0c5da3446836088270f4e64c6e1240d45385064a4",
+      "bytes": 1384,
+      "baseline_sha256": "b0178bc11fa7c1bce12140d0c5da3446836088270f4e64c6e1240d45385064a4",
+      "source": "https://github.com/PikkuJanne/ThirdLife/blob/0c0b22b989592540523e16c696fa888fcfcf1d7d/src/ThirdLife.UI/Themes/TraceNotice.xaml",
+      "scope": "TRACE application-message dialog layout and style.",
+      "prior_permission_finding": "Earlier valid permissions remain effective. Protected MIT derivation in this file was not established by the reviewed comparison.",
+      "origin": {
+        "version": "ThirdLife native TRACE integration of the v1.0 design",
+        "relationship": "Local WPF implementation or adaptation introduced or changed in the recorded integration. No exact whole-file source-kit match was recorded and later edits retain their own provenance."
+      }
+    },
+    {
+      "path": "src/ThirdLife.UI/Themes/TraceNotice.xaml.cs",
+      "sha256": "cbefff958c25f328150528f1038b3a2e4c1df179a17c911549c282376ad8110d",
+      "bytes": 1059,
+      "baseline_sha256": "cbefff958c25f328150528f1038b3a2e4c1df179a17c911549c282376ad8110d",
+      "source": "https://github.com/PikkuJanne/ThirdLife/blob/0c0b22b989592540523e16c696fa888fcfcf1d7d/src/ThirdLife.UI/Themes/TraceNotice.xaml.cs",
+      "scope": "Supporting bindings for the TRACE dialog. Generic window behavior is outside the claim.",
+      "prior_permission_finding": "Earlier valid permissions remain effective. Protected MIT derivation in this file was not established by the reviewed comparison.",
+      "origin": {
+        "version": "ThirdLife native TRACE integration of the v1.0 design",
+        "relationship": "Local WPF implementation or adaptation introduced or changed in the recorded integration. No exact whole-file source-kit match was recorded and later edits retain their own provenance."
+      }
+    }
+  ]
+}

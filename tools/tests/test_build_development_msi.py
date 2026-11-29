@@ -1,16 +1,17 @@
 import ctypes
 from ctypes import wintypes
 import json
+import os
 from pathlib import Path
+import subprocess
 import sys
 import tempfile
 import unittest
 import uuid
-from zipfile import ZipFile
 
 from tools import build_development_msi as installer
 from tools import verify_development_package as package
-from tools.tests.test_verify_development_package import SOURCE, apphost, sha256
+from tools.tests.test_verify_development_package import LEGAL_CONTENT, SOURCE, apphost, sha256, write_package
 
 
 @unittest.skipUnless(sys.platform == "win32", "Windows Installer authoring requires Windows")
@@ -23,33 +24,13 @@ class DevelopmentMsiTests(unittest.TestCase):
         self.write_input(apphost())
 
     def write_input(self, content, additional_entries=None):
-        entries = {package.APPHOST: content}
+        self.entries = {**LEGAL_CONTENT, package.APPHOST: content}
         if additional_entries:
-            entries.update(additional_entries)
-        with ZipFile(self.input / package.ARCHIVE, "w") as archive:
-            for name in sorted(entries):
-                archive.writestr(name, entries[name])
-        artifact = (self.input / package.ARCHIVE).read_bytes()
-        sbom = json.dumps({
-            "bomFormat": "CycloneDX",
-            "specVersion": "1.6",
-            "metadata": {"properties": [{"name": "thirdlife:source-revision", "value": SOURCE}]},
-        }).encode("utf-8")
-        (self.input / package.SBOM).write_bytes(sbom)
-        self.archive_digest = sha256(artifact)
-        self.sbom_digest = sha256(sbom)
-        (self.input / package.RECEIPT).write_text(json.dumps({
-            "classification": "private_unsigned_development",
-            "source": SOURCE,
-            "archive": package.ARCHIVE,
-            "archive_sha256": self.archive_digest,
-            "archive_bytes": len(artifact),
-            "apphost": package.APPHOST,
-            "apphost_sha256": sha256(content),
-            "sbom": package.SBOM,
-            "sbom_sha256": self.sbom_digest,
-            "entries": sorted(entries),
-        }), encoding="utf-8")
+            self.entries.update(additional_entries)
+        receipt = write_package(self.input, sorted(self.entries.items()))
+        self.archive_digest = receipt["archive_sha256"]
+        self.sbom_digest = receipt["sbom_sha256"]
+        self.legal_files = receipt["legal_files"]
 
     def test_rebuilds_identically_and_assigns_new_code_for_changed_payload(self):
         first = installer.build(self.input, self.output, SOURCE, self.archive_digest, self.sbom_digest, "0.3.0")
@@ -88,8 +69,48 @@ class DevelopmentMsiTests(unittest.TestCase):
         msi = installer.build(self.input, self.output, SOURCE, self.archive_digest, self.sbom_digest, "0.3.0")
         receipts = json.loads((self.output / "installer-receipt.json").read_text(encoding="utf-8"))
         self.assertEqual(sha256(msi.read_bytes()), receipts["msi_sha256"])
-        self.assert_owned_resources(msi, {package.APPHOST: len(apphost_content), runtime_name: len(runtime_content)},
-                                    "0.3.0")
+        self.assertEqual(receipts["legal_files"], self.legal_files)
+        self.assert_owned_resources(msi, {name: len(content) for name, content in self.entries.items()}, "0.3.0")
+        self.assert_cabinet_matches(msi, self.entries, self.root / "cabinet-check")
+
+    def assert_cabinet_matches(self, msi, expected, output):
+        engine = installer.WindowsInstaller()
+        api = engine.api
+        handle = wintypes.UINT
+        api.MsiViewFetch.argtypes = [handle, ctypes.POINTER(handle)]
+        api.MsiViewFetch.restype = handle
+        api.MsiRecordDataSize.argtypes = [handle, handle]
+        api.MsiRecordDataSize.restype = handle
+        api.MsiRecordReadStream.argtypes = [handle, handle, ctypes.c_void_p, ctypes.POINTER(wintypes.DWORD)]
+        api.MsiRecordReadStream.restype = handle
+        with engine.open_handle(api.MsiOpenDatabaseW, str(msi), None) as database:
+            query = "SELECT `Data` FROM `_Streams` WHERE `Name`='thirdlife.cab'"
+            with engine.open_handle(api.MsiDatabaseOpenViewW, database, query) as view:
+                installer.checked(api.MsiViewExecute(view, 0), "open the embedded cabinet stream")
+                with engine.open_handle(api.MsiViewFetch, view) as record:
+                    length = api.MsiRecordDataSize(record, 1)
+                    self.assertLessEqual(1, length)
+                    self.assertLessEqual(length, package.MAX_INSTALLER)
+                    content = ctypes.create_string_buffer(length)
+                    received = wintypes.DWORD(length)
+                    installer.checked(api.MsiRecordReadStream(record, 1, content, ctypes.byref(received)),
+                                      "read the embedded cabinet stream")
+                    self.assertEqual(received.value, length)
+        output.mkdir()
+        cabinet = output / installer.CABINET
+        cabinet.write_bytes(content.raw)
+        expanded = output / "expanded"
+        expanded.mkdir()
+        expand = Path(os.environ["SystemRoot"]) / "System32" / "expand.exe"
+        result = subprocess.run([str(expand), str(cabinet), "-F:F???", str(expanded)],
+                                capture_output=True, text=True, timeout=30, check=False)
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertCountEqual([member.name for member in expanded.iterdir()],
+                              [f"F{index:03}" for index in range(1, len(expected) + 1)])
+        for index, (name, data) in enumerate(sorted(expected.items()), 1):
+            with self.subTest(member=name):
+                self.assertEqual((expanded / f"F{index:03}").read_bytes(), data)
+        return sha256(content.raw)
 
     def assert_owned_resources(self, msi, expected_file_sizes, version):
         family = uuid.UUID("f9d1d0d5-3c36-471f-9b78-89951d6a9aef")
@@ -165,7 +186,7 @@ class DevelopmentMsiTests(unittest.TestCase):
                 ]),
                 ("SELECT `Property`, `Value` FROM `Property`", [
                     ("ProductName", "ThirdLife Setup Core (Private Preview)"),
-                    ("Manufacturer", "ThirdLife"),
+                    ("Manufacturer", "Janne Vuorela"),
                     ("ProductCode", f"{{{str(uuid.uuid5(family, 'version:' + version)).upper()}}}"),
                     ("UpgradeCode", upgrade_code),
                     ("ProductLanguage", "1033"),
@@ -218,22 +239,23 @@ class DevelopmentMsiTests(unittest.TestCase):
     def test_preflight_binds_exact_installer_and_receipt_to_reviewed_package(self):
         msi = installer.build(self.input, self.output, SOURCE, self.archive_digest, self.sbom_digest, "0.3.0")
         reviewed = sha256(msi.read_bytes())
-        package.verify_installer(self.output, SOURCE, self.archive_digest, self.sbom_digest, reviewed, "0.3.0")
+        package.verify_installer(self.output, SOURCE, self.archive_digest, self.sbom_digest,
+                                 reviewed, "0.3.0", self.legal_files)
 
         with self.assertRaisesRegex(ValueError, "independently supplied digest"):
             package.verify_installer(self.output, SOURCE, self.archive_digest, self.sbom_digest,
-                                     "0" * 64, "0.3.0")
+                                     "0" * 64, "0.3.0", self.legal_files)
         with self.assertRaisesRegex(ValueError, "receipt does not match"):
             package.verify_installer(self.output, SOURCE, self.archive_digest, self.sbom_digest,
-                                     reviewed, "0.3.1")
+                                     reviewed, "0.3.1", self.legal_files)
 
         receipt_path = self.output / package.INSTALLER_RECEIPT
         receipt = json.loads(receipt_path.read_bytes())
-        receipt["app_archive_sha256"] = "0" * 64
+        receipt["legal_files"]["LICENSE.txt"] = "0" * 64
         receipt_path.write_text(json.dumps(receipt), encoding="utf-8")
         with self.assertRaisesRegex(ValueError, "receipt does not match"):
             package.verify_installer(self.output, SOURCE, self.archive_digest, self.sbom_digest,
-                                     reviewed, "0.3.0")
+                                     reviewed, "0.3.0", self.legal_files)
 
     def test_refuses_unreviewed_input_before_creating_an_output_directory(self):
         with self.assertRaisesRegex(ValueError, "independently supplied digest"):

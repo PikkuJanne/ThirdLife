@@ -8,7 +8,25 @@
     <UseWPF>true</UseWPF>
     <PlatformTarget>x64</PlatformTarget>
     <ApplicationManifest>app.manifest</ApplicationManifest>
+    <Product>ThirdLife Setup Core</Product>
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
   </PropertyGroup>
+
+  <ItemGroup>
+    <ThirdLifeLegalFile Include="..\..\LICENSE.txt" />
+    <ThirdLifeLegalFile Include="..\..\legal\END-USER-LICENSING-SUMMARY.txt" />
+    <ThirdLifeLegalFile Include="..\..\legal\LICENSING-SCOPE.txt" />
+    <ThirdLifeLegalFile Include="..\..\legal\THIRDLIFE-FREE-USE-POLICY.txt" />
+    <ThirdLifeLegalFile Include="..\..\legal\TRACE-COPYRIGHT-NOTICE.txt" />
+    <ThirdLifeLegalFile Include="..\..\legal\TRACE-RIGHTS-AND-USE-TERMS-v1.1.txt" />
+    <ThirdLifeLegalFile Include="..\..\legal\TRACE-THIRDLIFE-ADDENDUM-v1.0.txt" />
+    <ThirdLifeLegalFile Include="..\..\legal\TRACE-ASSET-SCHEDULE.json" />
+    <ThirdLifeLegalFile Include="..\..\legal\PRIOR-PERMISSIONS.json" />
+    <ThirdLifeLegalFile Include="..\..\legal\THIRD-PARTY-NOTICES.txt" />
+    <Content Include="@(ThirdLifeLegalFile)" Link="%(Filename)%(Extension)" TargetPath="%(Filename)%(Extension)"
+             CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <EmbeddedResource Include="@(ThirdLifeLegalFile)" LogicalName="ThirdLife.UI.Legal.%(Filename)%(Extension)" />
+  </ItemGroup>
 
   <ItemGroup>
     <EmbeddedResource Include="Features\PlanReview\ServicingPolicies\*.json" LogicalName="ThirdLife.UI.ServicingPolicy.%(Filename).json" />

@@ -1,0 +1,49 @@
+THIRDLIFE FREE USE COMMITMENT
+Owner policy for implementation - 29 November 2026
+Owner and official publisher: Janne Vuorela
+
+Official ThirdLife releases are free of licence fees for every user, including
+personal, educational, nonprofit, public-sector and commercial users. All
+ordinary product features are available without paid unlocks. This is a
+continuing commitment for future official releases under Janne Vuorela's
+control, not a temporary beta offer.
+
+Normal use requires no ThirdLife account, registration, email submission,
+licence key, activation, subscription, payment, expiry, periodic entitlement
+check or licensing-server connection. It does not require mandatory feedback,
+telemetry or personal information in exchange for permission to use the app.
+Existing copies retain the permissions supplied with them.
+
+ThirdLife remains local-first under its existing privacy contract. It sends
+no recipient or device data to a ThirdLife service and adds no analytics SDK,
+licensing endpoint or background uploader. Legitimate user-authorised vendor
+downloads, Windows servicing and other established network operations retain
+their current product controls. This policy does not misdescribe those
+features as entirely offline.
+
+Selecting testers and accepting voluntary feedback does not create an account
+or registration requirement in the software. Local notice display is not
+registration. Do not add a first-party launch-blocking EULA or repeated consent
+screen for the licensing cleanup. A required third-party acknowledgement is
+scoped to that component and must not silently authorise unrelated actions.
+
+ThirdLife's permission is separate from Windows activation, licensing, device
+ownership, management, sanitization and action-specific safety checks. Those
+checks remain. Windows Installer product registration is local installation
+bookkeeping and is not the user registration prohibited by this policy.
+
+Users may work commercially with ThirdLife, deploy it internally, and provide
+permitted unchanged copies on donated or sold prepared devices. They may
+charge for hardware and separate labour or services, while identifying the
+software itself as free. The accompanying licence governs redistribution;
+earlier and third-party licences retain their own permissions.
+
+The licence for an acquired copy does not later become a subscription or
+registration requirement. This policy does not promise indefinite hosting,
+maintenance, support, new versions or universal Windows compatibility.
+
+Any future transfer of project control arranged by Janne Vuorela must expressly
+preserve this policy for future official releases in the relevant transfer
+arrangements. Existing recipients keep their granted rights. This policy
+alone is not represented as a contractual guarantee governing every possible
+successor's future work.

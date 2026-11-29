@@ -1,8 +1,9 @@
 # Controlled pilot deployment and rollback
 
-The package currently available is a private, unsigned development preview
-for Windows 11 client on native x64. Its WPF app uses the locally installed
-Windows Desktop Runtime. The current archive contains application binaries.
+The private, unsigned development preview targets Windows 11 client on
+native x64. Its WPF app uses the locally installed Windows Desktop Runtime.
+From the licensing cutover, the preview carries the canonical local legal
+files with the application binaries.
 ThirdLife pilot exposure has a separate decision at TL-0611.
 [Package observations](../../artifacts/evidence/TL-0610/development-payload.md)
 
@@ -10,7 +11,9 @@ ThirdLife pilot exposure has a separate decision at TL-0611.
 
 Use the full source revision, archive SHA-256 and SBOM SHA-256 from the
 reviewed evidence for the package. Keep those inputs separate from the files
-being checked. In the reviewed checkout, use the pinned project Python.
+being checked. Use the verifier from the package's reviewed source revision
+and the pinned project Python. Historical packages and their receipts retain
+the verification rules from their own source.
 
 ```powershell
 python tools/verify_development_package.py $packageDirectory `
@@ -20,7 +23,9 @@ python tools/verify_development_package.py $packageDirectory `
 ```
 
 The check verifies the archive and SBOM bytes, matching source, receipt,
-bounded flat payload and AMD64 apphost. A mismatch stops package use. Keep
+bounded flat payload and AMD64 apphost. For packages from the licensing
+cutover it also checks each required legal file against the canonical digest
+in the independently verified source-bound SBOM. A mismatch stops package use. Keep
 the reported package identity and review it against the evidence before
 selecting another copy. This check reports the identity of a private
 development build. Signature and distribution approval are controlled at
@@ -69,7 +74,7 @@ throughout recovery.
 ## Private installer preflight
 
 The private MSI authoring tool takes a separately verified ZIP and SBOM.
-From a reviewed Windows checkout with the pinned Python, provide their
+From the package's exact source checkout with the pinned Python, provide their
 reviewed hashes and a new local output path.
 
 ```powershell

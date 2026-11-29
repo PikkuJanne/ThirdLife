@@ -99,6 +99,7 @@ unavailable live test conditions without changing product safeguards.
 | [D-074](#d-074) | Codex owns technical verification and accountable decisions remain explicit |
 | [D-075](#d-075) | Current product contract and capability-specific engineering |
 | [D-076](#d-076) | One existing guest and continued engineering across the complete timeline |
+| [D-077](#d-077) | ThirdLife free use, retained rights and exact technical licensing evidence |
 
 ## Decisions
 
@@ -1102,3 +1103,29 @@ The previous assignment ended with the integrated M1 technical gate. TL-0611 rem
 **Continuation.** A missing eligible Windows Update offer limits the corresponding native download/install observation. Complete the protected handler, authorization, policy, resources, journal and recovery implementation with focused controlled cases, retain the native evidence gap, and continue independent tasks. Separate implementation dependencies from action qualification and release exposure using existing task fields. Correct a false dependency immediately; do not create a new approval stage, polling loop or owner QA assignment. Never report unavailable evidence as passed or mark unimplemented behavior complete.
 
 **Scope and history.** This narrows earlier D-059/D-070 and historical Sandbox procedures prospectively. Completed observations retain their original source and environment; their former commands do not authorize new guests. Runtime consent, exact trust/action binding, independent verification, recovery, recipient choices and the actual TL-0611/TL-0710 exposure decisions remain scoped to the operations and claims they protect. Missing evidence does not silently remove promised product functionality.
+
+<a id="d-077"></a>
+
+### D-077 — ThirdLife free use, retained rights and exact technical licensing evidence
+
+**Owner direction.** On 29 November 2026, Janne Vuorela supplied the ThirdLife
+licensing implementation bundle v1.0 as the policy for this repository. Adopt
+the ThirdLife Free Use Licence 1.0 for original first-party material. Identify
+Janne as the official publisher and licensor of the rights he holds. Apply the
+unchanged TRACE terms v1.1 and separate ThirdLife addendum to the identified
+TRACE expression. Preserve earlier grants and third-party and platform rights.
+[Policy and change record](docs/amendments/2026-11-29-thirdlife-licensing.md)
+
+**Implementation constraint.** Official releases under Janne's control remain
+free for every user, including commercial and organisational use, with no
+ThirdLife registration or other entitlement dependency. Keep the complete
+terms and notices available locally. Normal use and output remain available
+without a first-party acceptance gate. Windows ownership and exact action
+approval requirements keep their original scope.
+
+**Evidence and authority.** Codex verifies the exact source, matrix, legal
+payload, component provenance and distribution. This prospectively supersedes
+the repeated human approval tuple from TL-0006 for engineering changes within
+the policy. Historical approvals keep their original scope. A conflicting or
+missing distribution right holds the affected material. Pilot and release
+exposure decisions remain at TL-0611 and TL-0710.

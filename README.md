@@ -2,6 +2,24 @@
 
 This repository develops ThirdLife Setup Core: a local-first, auditable Windows refurbishment workflow for volunteer and staff refurbishers. Development follows the current product contract, standalone Team B/B1 boundary and actual component dependencies.
 
+## Licensing
+
+ThirdLife is **free to use; source available**. Janne Vuorela is the official
+publisher and retains the rights he holds in ThirdLife and TRACE. Current and
+future official releases under his control are free for personal, educational,
+nonprofit, public-sector and commercial use, with no ThirdLife account,
+registration, activation, key, paid unlock, expiry or licence server.
+
+The ThirdLife Free Use Licence 1.0 permits source inspection, local builds and
+private modifications. You may share or deploy unchanged official copies with
+their notices and include them on donated or sold PCs without a software
+licence fee. You can charge for hardware and separate services. Protected TRACE
+expression has separate terms. Earlier grants and third-party licences still
+apply. Open **About / Licences** in the app to read the full documents offline.
+[Application licence](LICENSE.txt) · [Licensing scope](legal/LICENSING-SCOPE.txt) ·
+[Free-use policy](legal/THIRDLIFE-FREE-USE-POLICY.txt) · [TRACE terms](legal/TRACE-RIGHTS-AND-USE-TERMS-v1.1.txt) ·
+[ThirdLife addendum](legal/TRACE-THIRDLIFE-ADDENDUM-v1.0.txt) · [Third-party notices](legal/THIRD-PARTY-NOTICES.txt)
+
 **Current project:** Team B / B1 — ThirdLife Setup Core  
 **Roadmap bundle:** 0.8.0 / ThirdLife Software Portfolio v2.1  
 **Physical validation scope:** active Codex machine only  

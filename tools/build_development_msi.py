@@ -17,12 +17,14 @@ import uuid
 import zipfile
 
 from tools.verify_development_package import (
-    ARCHIVE, INSTALLER, INSTALLER_RECEIPT, MAX_ARCHIVE, read_bounded, require_installer_version, verify,
+    ARCHIVE, INSTALLER, INSTALLER_RECEIPT, MAX_ARCHIVE, inspect_package, legal_file_digests,
+    read_bounded, require_installer_version,
 )
 
 
 UPGRADE_NAMESPACE = uuid.UUID("f9d1d0d5-3c36-471f-9b78-89951d6a9aef")
 PRODUCT_NAME = "ThirdLife Setup Core (Private Preview)"
+PUBLISHER = "Janne Vuorela"
 CABINET = "thirdlife.cab"
 CABINET_MEMBER_DATE = datetime(2000, 1, 1)
 PACKAGE_CODE_PROPERTY = 9
@@ -59,7 +61,7 @@ def author_tables(path: Path, payload: dict[str, bytes], version: str) -> list[s
     records = [(f"F{index:03}", name, content) for index, (name, content) in enumerate(payload.items(), 1)]
     return [
         table(path, "Property", "Property\tValue", "s72\tl0", "Property", [
-            ("ProductName", PRODUCT_NAME), ("Manufacturer", "ThirdLife"),
+            ("ProductName", PRODUCT_NAME), ("Manufacturer", PUBLISHER),
             ("ProductCode", product_code), ("UpgradeCode", upgrade_code),
             ("ProductLanguage", 1033), ("ProductVersion", version),
             ("REBOOT", "ReallySuppress"),
@@ -217,7 +219,7 @@ class WindowsInstaller:
                     checked(self.api.MsiCloseHandle(record), "close cabinet record")
             with self.open_handle(self.api.MsiGetSummaryInformationW, database, None, 12) as summary:
                 for property_id, value in {
-                    2: "Installation Database", 3: PRODUCT_NAME, 4: "ThirdLife",
+                    2: "Installation Database", 3: PRODUCT_NAME, 4: PUBLISHER,
                     7: "x64;1033", PACKAGE_CODE_PROPERTY: UNASSIGNED_PACKAGE_CODE,
                 }.items():
                     checked(self.api.MsiSummaryInfoSetPropertyW(summary, property_id, 30, 0, None, value),
@@ -275,7 +277,7 @@ def make_cabinet(staging: Path, payload: dict[str, bytes]) -> None:
 def build(package: Path, output: Path, source: str, archive_sha256: str, sbom_sha256: str,
           version: str) -> Path:
     require_installer_version(version)
-    verify(package, source, archive_sha256, sbom_sha256)
+    inventory = inspect_package(package, source, archive_sha256, sbom_sha256)
     snapshot = read_bounded(package / ARCHIVE, MAX_ARCHIVE)
     if hashlib.sha256(snapshot).hexdigest() != archive_sha256:
         raise ValueError("The verified archive changed before MSI authoring.")
@@ -295,6 +297,7 @@ def build(package: Path, output: Path, source: str, archive_sha256: str, sbom_sh
         "classification": "private_unsigned_development_installer",
         "source": source, "app_archive_sha256": archive_sha256, "sbom_sha256": sbom_sha256,
         "version": version, "msi_sha256": hashlib.sha256(destination.read_bytes()).hexdigest(),
+        "legal_files": legal_file_digests(inventory),
     }
     (output / INSTALLER_RECEIPT).write_text(json.dumps(receipt, indent=2) + "\n", encoding="utf-8")
     return destination
