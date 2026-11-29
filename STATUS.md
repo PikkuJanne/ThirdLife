@@ -158,7 +158,8 @@ Native Windows restoration and audible perception remain open.
 Pilot adoption and exposure remain at TL-0611. Standalone release and Team B
 exit remain at TL-0710. [Decision and graph review](docs/reviews/2026-11-27-single-guest-continuation.md)
 
-Janne Vuorela's ThirdLife and TRACE policy establishes free use without
-registration for official releases. TL-0711 tracks the local legal view,
-package payload, dependency notices and exact private candidate evidence.
-[Owner decision](DECISIONS.md#d-077)
+TL-0711 applies Janne Vuorela's free-use and no-registration policy to the
+app and private ZIP/MSI. ThirdLife-W11 verified offline legal-view keyboard
+access and exact legal-file installation, repair and removal with the store
+preserved. The separate broker distribution retains its own evidence gate.
+[Owner decision](DECISIONS.md#d-077) · [Private verification](artifacts/evidence/TL-0711/report.md)

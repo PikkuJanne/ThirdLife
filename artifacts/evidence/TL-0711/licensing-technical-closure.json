@@ -1,0 +1,230 @@
+{
+  "artifact_sha256": {
+    "ThirdLife-SetupCore-Private-x64.msi": "b51aec300ed7957fb455d07b1a573de34dabcec72396f8b3c68fbeb6294e4aac",
+    "thirdlife-development-preview-x64.zip": "cd3c4f6c3fae2d31c068c3fa2a1419cfcaa86a091e33dd926561cca5860d105f",
+    "thirdlife-development-preview.cdx.json": "caf7256b0f7242f33e3d1fb9be0a55adca6740842e59032d8d2fd516cbecf7ea"
+  },
+  "classification": "private-desktop-licensing-technical-evidence",
+  "governed_input_sha256": "50e92a775ee1e50f87ccc7bca47814bd446ab87674b8d74b03bbf098b36ac377",
+  "installer_verification_scope": "Exact MSI and receipt link; cabinet and installed-byte checks are separately evidenced.",
+  "installer_version": "0.3.9",
+  "legal_manifest_sha256": "5f4bd5ffa40604ee58402b4414dc18d768a47d72a6b5577b2ba211ab60b55e7e",
+  "matrix_sha256": "b9a8ae553ca0ea34629251bdc0b99bf0c95e7526707f4ea6c0be98dddaadb985",
+  "outside_desktop_payload": {
+    "development_only": "build tools, test components and remote CI inputs",
+    "separate_native_broker": "Native AOT 10.0.14 code and applicable notices require exact broker distribution evidence",
+    "separate_vendor_download": "Notepad++ 8.9.9.1"
+  },
+  "policy_authority": {
+    "Owner direction SHA-256": "e6f11cbe13a69926e26ecff431087e5a1b6a246dc69875516f35c5b6f7bfe4e2",
+    "Owner/licensor": "Janne Vuorela",
+    "Policy date": "2026-11-29",
+    "Policy source": "ThirdLife-TRACE-Licensing-Implementation-v1.0 / 01-OWNER-DIRECTION.txt",
+    "Technical verification": "Separate source- and artifact-bound Codex evidence"
+  },
+  "reviewed_by": "Codex",
+  "runtime_prerequisites": {
+    "installed_dotnet_frameworks": [
+      {
+        "name": "Microsoft.NETCore.App",
+        "version": "10.0.0"
+      },
+      {
+        "name": "Microsoft.WindowsDesktop.App",
+        "version": "10.0.0"
+      }
+    ],
+    "os_supplied": [
+      "winsqlite3.dll",
+      "Segoe UI",
+      "Consolas",
+      "Windows system fonts"
+    ],
+    "target_framework": "net10.0"
+  },
+  "sbom_product_version": "0.3.9-dev",
+  "source_revision": "00d4ace7dcca49a898b828533110aeddfa638257",
+  "zip_payload": {
+    "END-USER-LICENSING-SUMMARY.txt": {
+      "bytes": 1858,
+      "canonical_source": "legal/END-USER-LICENSING-SUMMARY.txt",
+      "scope": "legal-payload",
+      "sha256": "df27adca4bdf7820ecd9a51c8511a8fe0fbdbf2847587e025a59934a47c20492"
+    },
+    "LICENSE.txt": {
+      "bytes": 9972,
+      "canonical_source": "LICENSE.txt",
+      "scope": "legal-payload",
+      "sha256": "068759aca66ee601215b30652bfc0df45ec4a228f784b3e6808f1197d403602d"
+    },
+    "LICENSING-SCOPE.txt": {
+      "bytes": 3404,
+      "canonical_source": "legal/LICENSING-SCOPE.txt",
+      "scope": "legal-payload",
+      "sha256": "f18bdde69c5e1bbfe73f4ba126199058adb408fd4c84dfe12449da875ba1c524"
+    },
+    "Microsoft.Data.Sqlite.dll": {
+      "bytes": 177504,
+      "component": "Microsoft.Data.Sqlite.Core/10.0.11",
+      "license": "MIT",
+      "scope": "bundled-runtime",
+      "sha256": "4abd9c2a61e580eb853e93ca8953a3cef2c05714ae28d2d1859d4dbc5e5700bc",
+      "source": "https://api.nuget.org/v3-flatcontainer/microsoft.data.sqlite.core/10.0.11/microsoft.data.sqlite.core.10.0.11.nupkg",
+      "upstream_nupkg_sha256": "cc25e443b5e63bed99c846f584fc2be92f077cb042eaa376c39c247bea866f97",
+      "upstream_package_member": "lib/net8.0/Microsoft.Data.Sqlite.dll"
+    },
+    "PRIOR-PERMISSIONS.json": {
+      "bytes": 3166,
+      "canonical_source": "legal/PRIOR-PERMISSIONS.json",
+      "scope": "legal-payload",
+      "sha256": "52b693849f26b4a0965c5c33338fe58b781c5e29c444db5d8341601922ba4c7a"
+    },
+    "SQLitePCLRaw.batteries_v2.dll": {
+      "bytes": 5120,
+      "component": "SQLitePCLRaw.bundle_winsqlite3/2.1.11",
+      "license": "Apache-2.0",
+      "scope": "bundled-runtime",
+      "sha256": "ced60d61a1ab43fcfd8bcf4a16f8e37a190d333219dcc982eead7ee33632d8f5",
+      "source": "https://api.nuget.org/v3-flatcontainer/sqlitepclraw.bundle_winsqlite3/2.1.11/sqlitepclraw.bundle_winsqlite3.2.1.11.nupkg",
+      "upstream_nupkg_sha256": "85a3fd9a245f745489dfcab066e831729692357d08a146fc31fa5926cd219183",
+      "upstream_package_member": "lib/netstandard2.0/SQLitePCLRaw.batteries_v2.dll"
+    },
+    "SQLitePCLRaw.core.dll": {
+      "bytes": 51200,
+      "component": "SQLitePCLRaw.core/2.1.12",
+      "license": "Apache-2.0",
+      "scope": "bundled-runtime",
+      "sha256": "af340ac9eb9195795660d7fc1114f486b6ab63998f33176e2f24c8e0acb9aa84",
+      "source": "https://api.nuget.org/v3-flatcontainer/sqlitepclraw.core/2.1.12/sqlitepclraw.core.2.1.12.nupkg",
+      "upstream_nupkg_sha256": "af06904138ffa6dc95a599133d64d254716d6facc7543a6b3b910793dae9dca5",
+      "upstream_package_member": "lib/netstandard2.0/SQLitePCLRaw.core.dll"
+    },
+    "SQLitePCLRaw.provider.winsqlite3.dll": {
+      "bytes": 40448,
+      "component": "SQLitePCLRaw.provider.winsqlite3/2.1.11",
+      "license": "Apache-2.0",
+      "scope": "bundled-runtime",
+      "sha256": "9eb05d6065cffb66a5a5489316dfd9e2f595098069fb33d04a02b50052dc2209",
+      "source": "https://api.nuget.org/v3-flatcontainer/sqlitepclraw.provider.winsqlite3/2.1.11/sqlitepclraw.provider.winsqlite3.2.1.11.nupkg",
+      "upstream_nupkg_sha256": "100ff501124785b50a381d8fa6bd23943493d48e112b453ab2761ce892b1464f",
+      "upstream_package_member": "lib/netstandard2.0/SQLitePCLRaw.provider.winsqlite3.dll"
+    },
+    "THIRD-PARTY-NOTICES.txt": {
+      "bytes": 104356,
+      "canonical_source": "legal/THIRD-PARTY-NOTICES.txt",
+      "scope": "legal-payload",
+      "sha256": "8968c6c9602bf0a54370d6f2e1fb05658739be18a43180d81c494cbfb222b0c7"
+    },
+    "THIRDLIFE-FREE-USE-POLICY.txt": {
+      "bytes": 2840,
+      "canonical_source": "legal/THIRDLIFE-FREE-USE-POLICY.txt",
+      "scope": "legal-payload",
+      "sha256": "88cebc607ebb450048a9da99bcfdd51b66aa92fa1faa4779595ffa3e00a327d0"
+    },
+    "TRACE-ASSET-SCHEDULE.json": {
+      "bytes": 21809,
+      "canonical_source": "legal/TRACE-ASSET-SCHEDULE.json",
+      "scope": "legal-payload",
+      "sha256": "87716ad05c794b333868a6d6066ff034d860a60a124b45e50db42194525710c2"
+    },
+    "TRACE-COPYRIGHT-NOTICE.txt": {
+      "bytes": 762,
+      "canonical_source": "legal/TRACE-COPYRIGHT-NOTICE.txt",
+      "scope": "legal-payload",
+      "sha256": "4a5031c81bb76b6abd05c47ab2e2f90611a63c04ad2b6237de25992bfe83436a"
+    },
+    "TRACE-RIGHTS-AND-USE-TERMS-v1.1.txt": {
+      "bytes": 9595,
+      "canonical_source": "legal/TRACE-RIGHTS-AND-USE-TERMS-v1.1.txt",
+      "scope": "legal-payload",
+      "sha256": "fc1273830d593c323cb213e5f2947adcee91237ca556c8773ac08d0d451be027"
+    },
+    "TRACE-THIRDLIFE-ADDENDUM-v1.0.txt": {
+      "bytes": 4592,
+      "canonical_source": "legal/TRACE-THIRDLIFE-ADDENDUM-v1.0.txt",
+      "scope": "legal-payload",
+      "sha256": "96798b1fd82d603540e35b6019830d0c46771c4ba55b5ea28ee306c1d25a2e71"
+    },
+    "ThirdLife.Actions.dll": {
+      "bytes": 238080,
+      "scope": "first-party",
+      "sha256": "38488ce5a905634c8565cd8b47e866fa2bb2667aba8ed1bdf542d5ec2a5103f8"
+    },
+    "ThirdLife.Broker.Protocol.dll": {
+      "bytes": 51200,
+      "scope": "first-party",
+      "sha256": "b9758b5726332b5c573f47c6ea5a2219ed2b9c1b9d23ef9951978196ae1ff2d3"
+    },
+    "ThirdLife.Catalog.dll": {
+      "bytes": 47616,
+      "scope": "first-party",
+      "sha256": "6689a3962f779f051d9028ec0b5d20ee43f2ae57dc208cb594f7d51343339e03"
+    },
+    "ThirdLife.Core.dll": {
+      "bytes": 254976,
+      "scope": "first-party",
+      "sha256": "d37faf71898442ee72812e39f9144d9d91692f47158d73fbbae435e986d1d042"
+    },
+    "ThirdLife.Diagnostics.dll": {
+      "bytes": 136192,
+      "scope": "first-party",
+      "sha256": "383019f3904dc7283bf9663c8ff74884810c2fac88c19b961f3ab2c873e30c51"
+    },
+    "ThirdLife.Inventory.dll": {
+      "bytes": 356352,
+      "scope": "first-party",
+      "sha256": "a449f6e5f859dd6fe936ba2664e20ae4d1aa37bfcbb7bcaec03fce6164b37fd9"
+    },
+    "ThirdLife.Packages.dll": {
+      "bytes": 108032,
+      "scope": "first-party",
+      "sha256": "42eb46b604f029179fe850a210b9c0777f53b6232f8304547a87813bdcee7240"
+    },
+    "ThirdLife.Persistence.dll": {
+      "bytes": 588288,
+      "scope": "first-party",
+      "sha256": "c20643bd7a8d19c6331b9a0cc5a7bb3f8b1604ff146777a10a98d242ec350d5f"
+    },
+    "ThirdLife.Policy.dll": {
+      "bytes": 91648,
+      "scope": "first-party",
+      "sha256": "48769ff6aad37bedc402b07a38056c0eaf382beb5d45023b656aea3f78f1fdb7"
+    },
+    "ThirdLife.Reports.dll": {
+      "bytes": 188928,
+      "scope": "first-party",
+      "sha256": "73df0d93d450917e770ef5400b1ade858215b191f6943850e413c63acbef4e61"
+    },
+    "ThirdLife.UI.deps.json": {
+      "bytes": 8473,
+      "scope": "first-party",
+      "sha256": "720820ac5f901f3f9bda841a15abf12c5097f669821c69c6a07247d6112540a8"
+    },
+    "ThirdLife.UI.dll": {
+      "bytes": 1041920,
+      "scope": "first-party",
+      "sha256": "e1ad53bbe2dbd418c9ddb0553b82238b86453b48cf3a0aed47ea0e2d0b80cd66"
+    },
+    "ThirdLife.UI.exe": {
+      "bytes": 162816,
+      "component": "Microsoft.NETCore.App.Host.win-x64/10.0.11",
+      "license": "MIT with applicable upstream notices",
+      "scope": "adapted-native-apphost",
+      "sha256": "9a13867c9c611a35e81020d5d357dcbce63405bbe764b44fddc1ca98af48bc4c",
+      "source": "https://www.nuget.org/packages/Microsoft.NETCore.App.Host.win-x64/10.0.11",
+      "upstream_nupkg_sha256": "b7990e8ef5922bb141d9f96efb3da3dbaae0edcef0ae67598cb5872424107e30",
+      "upstream_template_sha256": "40097086830aaef3892c0d1a44040cd20d93d197bd61aaf3c62d1f0fc49d8a4d",
+      "verified_code_sha256": "421a2461de93f47cd86a33319bf96777c164d4c6b2b0002b2f89629432bf2407"
+    },
+    "ThirdLife.UI.runtimeconfig.json": {
+      "bytes": 519,
+      "scope": "first-party",
+      "sha256": "96bc2946dff8790400d652ec7f8de7bb043e954980d59470c112788b68a1fbd3"
+    },
+    "ThirdLife.Verification.dll": {
+      "bytes": 49152,
+      "scope": "first-party",
+      "sha256": "bd01fc4e879154ebcac868988b448e03faa4cda24031271adebf7212026bd9c4"
+    }
+  }
+}
