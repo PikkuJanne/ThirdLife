@@ -22,7 +22,10 @@ internal partial class AboutLicencesWindow : Window
         new("Third-party notices", "THIRD-PARTY-NOTICES.txt"),
     ];
 
-    private sealed record LegalDocument(string Title, string FileName);
+    private sealed record LegalDocument(string Title, string FileName)
+    {
+        public override string ToString() => Title;
+    }
 
     internal AboutLicencesWindow(Window owner)
     {

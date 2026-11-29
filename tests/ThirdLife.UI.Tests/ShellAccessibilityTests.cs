@@ -252,7 +252,14 @@ public sealed class ShellAccessibilityTests
                         var text = Named<TextBox>(dialog, "LegalText");
                         var close = Named<Button>(dialog, "CloseLicencesButton");
                         Assert.Same(choice, Keyboard.FocusedElement);
-                        Assert.Equal("Legal document", new ComboBoxAutomationPeer(choice).GetName());
+                        var choicePeer = new ComboBoxAutomationPeer(choice);
+                        Assert.Equal("Legal document", choicePeer.GetName());
+                        var chooser = Assert.IsAssignableFrom<IExpandCollapseProvider>(choicePeer.GetPattern(PatternInterface.ExpandCollapse));
+                        chooser.Expand();
+                        ShellTestHost.Drain(dialog);
+                        Assert.Contains(choicePeer.GetChildren(), item => item.GetName() == "ThirdLife Free Use Licence 1.0");
+                        chooser.Collapse();
+                        Assert.True(choice.Focus());
                         var peer = new TextBoxAutomationPeer(text);
                         Assert.Equal("Legal document text", peer.GetName());
                         Assert.NotNull(peer.GetPattern(PatternInterface.Text));
