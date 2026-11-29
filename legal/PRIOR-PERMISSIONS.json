@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "audit_date": "2026-11-29",
+  "repository": "PikkuJanne/ThirdLife",
+  "first_party_general_grant_search": {
+    "result": "No project-wide MIT or other general first-party grant found in reviewed sources",
+    "current_tracked_files": 946,
+    "reachable_commits": 508,
+    "references": 145,
+    "history_evidence": {
+      "scope": "Historical review of the stated ThirdLife baseline and its reachable history, plus the named design archives.",
+      "source": "https://github.com/PikkuJanne/ThirdLife/tree/12db0076fe4225504810f39de0bc0e0147edf63b",
+      "design_evidence": "TRACE-ASSET-SCHEDULE.json",
+      "limit": "This recorded search is not proof about every earlier publication, private grant or excerpt."
+    }
+  },
+  "preserved_permissions": [
+    {
+      "class": "Earlier valid copyright grants",
+      "treatment": "Remain effective for their material and substantial incorporated portions, even if an inventory is incomplete."
+    },
+    {
+      "class": "PaperWorkShell MIT history",
+      "evidence": {
+        "historical_schedule": "PRIOR-MIT-PUBLICATIONS.json (PaperWorkShell; preserved in the owner bundle reference evidence)",
+        "historical_schedule_sha256": "7931c59e1ae752b4d2305f4afcf3d8b30bc9b15e977c81bd5cca51c9f70df5f6",
+        "historical_repository_ref": "https://github.com/PikkuJanne/PaperWorkShell/tree/03feda576e76cc856263f30e81eecb169e865e55",
+        "observed_grant": "https://github.com/PikkuJanne/PaperWorkShell/blob/40b6c4558e920a26a6d046bf1c349540b4300cbd/LICENSE",
+        "observed_scope": "https://github.com/PikkuJanne/PaperWorkShell/blob/40b6c4558e920a26a6d046bf1c349540b4300cbd/LICENSING.md",
+        "incorporation_finding": "No qualifying MIT-derived protected expression was established for the listed ThirdLife files. Matching generic values cannot establish incorporation."
+      },
+      "treatment": "PWS-specific evidence; applies where its material is actually incorporated. Does not establish a root ThirdLife MIT licence."
+    },
+    {
+      "class": "Public GitHub hosting rights",
+      "evidence": "https://docs.github.com/en/site-policy/github-terms/github-terms-of-service#d-user-generated-content",
+      "treatment": "Platform licences already validly granted survive; public visibility alone is not MIT."
+    },
+    {
+      "class": "Third-party components",
+      "treatment": "Their applicable licence permissions and conditions prevail over conflicting first-party restrictions."
+    },
+    {
+      "class": "Owner-directed design adoption",
+      "treatment": "The named ThirdLife native design adapters were supplied for this owner-authorised application. No public general MIT grant or rights assignment found."
+    },
+    {
+      "class": "Mandatory law and unprotected elements",
+      "treatment": "No exclusive reservation or waiver is claimed beyond existing rights."
+    }
+  ],
+  "cutover": "The first-party terms apply to copies supplied under them. Earlier grants and records keep their original scope and provenance.",
+  "commit": "12db0076fe4225504810f39de0bc0e0147edf63b",
+  "commit_role": "Reviewed ThirdLife baseline before licensing cutover."
+}

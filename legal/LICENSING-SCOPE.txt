@@ -1,0 +1,65 @@
+THIRDLIFE LICENSING SCOPE
+Version 1.0 - 29 November 2026
+
+ThirdLife contains separately governed material. No single label relicenses
+every component or every design element in the distribution.
+
+A. Original first-party application material
+
+Original ThirdLife code, ordinary documentation, project scripts, schemas and
+fixtures owned or controlled by Janne Vuorela are covered by LICENSE.txt,
+the ThirdLife Free Use Licence 1.0. This is a retained-rights, source-available
+free-use licence. It is not MIT and is not represented as an OSI-approved
+open-source licence. Janne retains his rights; other identified contributors
+retain their rights under the permissions actually granted to the project.
+
+B. TRACE
+
+Protected TRACE design-system and visual expression is covered by
+TRACE-RIGHTS-AND-USE-TERMS-v1.1.txt and TRACE-THIRDLIFE-ADDENDUM-v1.0.txt,
+as identified by the accompanying ThirdLife TRACE asset schedule. The generic
+TRACE copyright notice identifies Janne Vuorela as owner and licensor.
+
+WPF theme and UI files can contain original ThirdLife program expression,
+TRACE-derived visual expression, standard syntax, factual token values and
+earlier licensed material. Apply each term only to its relevant element.
+A filename beginning with Trace is not enough to declare every byte reserved.
+Ideas, functionality, isolated colours and ordinary metric values are not
+claimed as exclusive property. No mandatory software rights are restricted.
+
+C. Previous permissions
+
+Earlier valid grants continue for the material they cover, including MIT
+rights in previously published TRACE-related PaperWorkShell material and
+any actual incorporated portions. Historical PWS publication records are
+evidence about PWS; they are not proof that ThirdLife as a whole is MIT.
+Renaming, modifying a few values, compiling or adding a new notice does not
+remove an earlier grant. An omission from a schedule does not revoke it.
+
+D. Third-party and operating-system components
+
+Third-party code and assets keep their original licences, notices, attributions
+and any applicable source or replacement rights. THIRD-PARTY-NOTICES.txt and
+the exact distribution inventory identify what is actually included. Build-
+only tools, test libraries, externally downloaded catalogue applications and
+Windows-supplied components are distinguished from bundled runtime bytes.
+MIT and Apache labels for dependencies do not license ThirdLife's own code.
+
+System fonts and winsqlite3.dll used from Windows are not automatically
+redistributable ThirdLife assets. The TRACE reference PDFs have their own
+font notices. A guide's embedded font is not a runtime font dependency.
+
+E. Outputs and legal documents
+
+Ordinary reports, recipient guides and exports may be used under the output
+permissions in LICENSE.txt and the TRACE addendum. User data is not claimed
+by Janne. Product privacy controls and rights in third-party content remain.
+These legal texts and applicable schedules may accompany any permitted copy.
+
+F. Priority for conflicting terms
+
+Mandatory law and independently applicable earlier or third-party permissions
+remain effective. The first-party licence cannot narrow those permissions.
+The TRACE addendum supplements the generic TRACE terms for ThirdLife without
+changing other projects. An ownership notice identifies a claim; it does not
+manufacture copyright, trademark registration or a contributor assignment.

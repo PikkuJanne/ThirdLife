@@ -654,6 +654,7 @@ tasks:
   - Installation and redistribution rights are separate fields.
   - An SBOM can be generated from a clean checkout.
   - Release evidence can populate the dependency, licence, provenance, hash, and SBOM fields required by RELEASE_INTERFACE.md.
+  - Under D-077, record the standing owner policy separately from Codex verification of exact source, matrix, notices and distribution.
   verification:
   - Restore with locked versions.
   - Generate and inspect an SBOM.
@@ -824,8 +825,8 @@ tasks:
     limitation: Approves the exact proposal contract only; the xunit.abstractions evidence limitation, withheld .NET SDK and
       CPython redistribution, synthetic-placeholder limitations, withheld runtime packaging and notice admission, no native
       SQLite redistribution, no blanket redistribution right, and no release authorization all remain binding
-  human_evidence_required:
-  - A human reviews licenses and redistribution claims before a release gate.
+  notes:
+  - Historical human reviews above remain evidence at their original scope. D-077 governs prospective verification and material new rights decisions.
   expected_test_tier: targeted
   full_test_triggers: []
   extended_test_triggers: []
@@ -8979,3 +8980,83 @@ tasks:
     scope: The accountable portfolio owner accepts the release-interface handoff and records whether Team B moves to Scam
       Explainer.
     authority: portfolio-owner
+- id: TL-0711
+  title: Implement the ThirdLife and TRACE licensing cutover
+  milestone: M7
+  workstream: release
+  kind: build
+  priority: P0
+  status: done
+  size: L
+  executor: codex
+  environment: windows
+  depends_on:
+  - TL-0006
+  - TL-0413
+  - TL-0703
+  decision_refs:
+  - D-043
+  - D-074
+  - D-075
+  - D-076
+  - D-077
+  objective: Apply the owner-directed free-use terms and scoped TRACE and dependency notices to verified private ThirdLife artifacts.
+  deliverables:
+  - Canonical licence, notices, rights and asset schedules
+  - Offline About / Licences and official publisher metadata
+  - Source-bound ZIP/MSI legal payload, dependency matrix and CycloneDX SBOM
+  - artifacts/evidence/TL-0711/report.md
+  acceptance_criteria:
+  - Current official first-party terms enable free use without registration and preserve earlier grants and separate TRACE rights.
+  - The application displays the complete canonical legal payload from its normal unelevated launch with no job or network requirement.
+  - The real private ZIP and MSI carry the unchanged legal bytes and the verifier rejects missing, altered, unsafe and unexpected members.
+  - Exact runtime and prerequisite evidence reconciles current distribution, and Codex records the exact matrix and artifacts separately from the owner policy.
+  verification:
+  - Run the applicable repository and .NET tiers, then exercise exact private ZIP, cabinet and installed legal bytes and the changed desktop flow.
+  evidence:
+  - summary: Janne Vuorela supplied the ThirdLife-specific licensing policy for current and future official releases under his control.
+    task: TL-0711
+    command: Owner direction supplied with the implementation request and checksummed policy bundle
+    tier: policy authority
+    result: applicable
+    date: '2026-11-29'
+    duration: Attributable policy instruction
+    environment: ThirdLife owner direction and supplied v1.0 bundle
+    reference: docs/amendments/2026-11-29-thirdlife-licensing.md and D-077
+    limitation: Owner policy authority is separate from Codex's verification of built artifacts and from pilot or release consent.
+  - summary: The clean cutover bound the custom application licence, separate TRACE rights and reviewed upstream notice closure to the exact ZIP, MSI and SBOM.
+    task: TL-0711
+    command: Locked private publisher, MSI author, package verifier, candidate closure review, cabinet extraction and embedded-resource comparison
+    tier: targeted
+    result: passed
+    date: '2026-11-29'
+    duration: 23.243 s publish and package; 7.617 s exact closure review
+    environment: Active Windows 11 native x64 host with the pinned SDK and Python
+    reference: artifacts/evidence/TL-0711/licensing-technical-closure.json, 00d4ace7dcca49a898b828533110aeddfa638257
+    limitation: The private desktop package excludes the Native AOT broker and runtime installer. Each separately distributed component needs its own exact provenance and notice evidence.
+  - summary: Exact installation, repair and removal verified all legal bytes and preserved the closed store, and the unpacked candidate exposed About / Licences through the keyboard offline.
+    task: TL-0711
+    command: Windows Installer lifecycle and external keyboard/UI Automation readback with the guest virtual adapter disconnected for the desktop check
+    tier: targeted
+    result: passed
+    date: '2026-11-29'
+    duration: 8.195 s verified MSI lifecycle and 10.965 s offline desktop observation
+    environment: Existing ThirdLife-W11 guest build 26300.9974, standard-user installer fixture and unelevated desktop token
+    reference: artifacts/evidence/TL-0711/report.md, 00d4ace7dcca49a898b828533110aeddfa638257
+    limitation: Exact private candidate only. Historical upgrade and interruption evidence retains its original scope. Audible perception remains unobserved.
+  - summary: The clean governance and .NET suite passed on the cutover and the final About selection titles have a focused regression and exact candidate readback.
+    task: TL-0711
+    command: eng/verify.ps1 -Tier Full -Restore, cutover-targeted shell and reports, and external selector readback
+    tier: full and targeted
+    result: passed
+    date: '2026-11-29'
+    duration: 529.469 s Full on 120d444 with 327 repository and 2712 .NET tests; 195.813 s Targeted on 00d4ace7
+    environment: Active Windows 11 native x64 host, clean detached worktrees, plus the named guest for external selector readback
+    reference: artifacts/evidence/TL-0711/report.md
+    limitation: Full covers the clean licensing cutover. The subsequent title-only accessibility adjustment is verified at Targeted and exact desktop scopes.
+  notes:
+  - Production or pilot adoption and component-specific admission remain at their existing gates.
+  expected_test_tier: full
+  full_test_triggers:
+  - The cutover changes the governed package and evidence contract for future private and release candidates.
+  extended_test_triggers: []

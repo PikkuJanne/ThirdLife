@@ -1,0 +1,7 @@
+TRACE © 2026 Janne Vuorela.
+
+TRACE is Janne Vuorela's design system. Janne retains the rights he holds in TRACE. Rights are reserved except as granted by the applicable TRACE Rights and Use Terms, earlier licences and third-party licences. The notice applies to protected TRACE expression owned or controlled by Janne; it does not claim ownership of third-party components, unprotected ideas or facts.
+
+Ordinary use of authorised applications containing TRACE is free, including commercial use, with no account, registration, activation or licence fee. The applicable application-code licence remains in effect. Earlier MIT permissions remain intact.
+
+For the exact scope and permissions, see the accompanying TRACE Rights and Use Terms and licensing schedule.

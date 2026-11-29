@@ -1,0 +1,34 @@
+{
+  "result": "passed",
+  "standard_token": true,
+  "automation_only": false,
+  "keyboard": [
+    "Space opened About / Licences",
+    "Tab reached the document and Ctrl+A selected its complete text",
+    "Escape closed the dialog and restored its button focus"
+  ],
+  "apphost_sha256": "9a13867c9c611a35e81020d5d357dcbce63405bbe764b44fddc1ca98af48bc4c",
+  "assembly_sha256": "e1ad53bbe2dbd418c9ddb0553b82238b86453b48cf3a0aed47ea0e2d0b80cd66",
+  "runtime": [
+    "Microsoft.NETCore.App 10.0.11",
+    "Microsoft.WindowsDesktop.App 10.0.11"
+  ],
+  "publisher_version": "Janne Vuorela, 0.3.9-dev",
+  "viewed_summary": true,
+  "selection_names": [
+    "Licensing summary",
+    "ThirdLife Free Use Licence 1.0",
+    "Free use policy",
+    "Licensing scope",
+    "TRACE copyright notice",
+    "TRACE rights and use terms v1.1",
+    "TRACE ThirdLife addendum",
+    "TRACE asset schedule",
+    "Prior permissions",
+    "Third-party notices"
+  ],
+  "viewed_first_party_licence": true,
+  "cleanup": "normal exit",
+  "elapsed_ms": 10965,
+  "guest_disconnected_during_observation": true
+}

@@ -1,0 +1,24 @@
+{
+    "result":  "passed",
+    "stage":  "complete",
+    "msiexec":  {
+                    "install":  0,
+                    "repair":  0,
+                    "uninstall":  0
+                },
+    "windows_build":  "26300.9974",
+    "standard_user":  true,
+    "noninteractive":  true,
+    "source":  "00d4ace7dcca49a898b828533110aeddfa638257",
+    "archive_sha256":  "cd3c4f6c3fae2d31c068c3fa2a1419cfcaa86a091e33dd926561cca5860d105f",
+    "installer_sha256":  "b51aec300ed7957fb455d07b1a573de34dabcec72396f8b3c68fbeb6294e4aac",
+    "verified_canonical_legal_files":  10,
+    "verified_total_files":  29,
+    "closed_store_sha256":  "b7e58452ae35bd68e49ccb4efe3ac58a9b21ced900836e926fde4ad571a71e21",
+    "installed_matches_canonical":  true,
+    "removed_legal_file_repaired":  true,
+    "removed_payload_files_remaining":  0,
+    "removed_legal_files_remaining":  0,
+    "closed_store_preserved":  true,
+    "elapsed_ms":  8195
+}

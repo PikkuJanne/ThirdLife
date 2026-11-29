@@ -1,0 +1,26 @@
+<Window x:Class="ThirdLife.UI.Shell.AboutLicencesWindow" x:ClassModifier="internal"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="About / Licences" Width="740" Height="600" MinWidth="300" MinHeight="260"
+        ShowInTaskbar="False" WindowStartupLocation="CenterOwner" UseLayoutRounding="True"
+        Background="{DynamicResource Trace.BgCanvasBrush}" Foreground="{DynamicResource Trace.TextPrimaryBrush}"
+        FontFamily="{DynamicResource {x:Static SystemFonts.MessageFontFamilyKey}}" FontSize="{DynamicResource Trace.TypeUi}"
+        FocusManager.FocusedElement="{Binding ElementName=LegalDocumentChoice}">
+  <Grid Margin="16" KeyboardNavigation.TabNavigation="Cycle">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="*" />
+      <RowDefinition Height="Auto" />
+    </Grid.RowDefinitions>
+    <TextBlock x:Name="ProductDetails" Style="{DynamicResource Trace.MetaText}" Margin="0,0,0,8"
+               AutomationProperties.HeadingLevel="Level1" />
+    <ComboBox x:Name="LegalDocumentChoice" Grid.Row="1" Margin="0,0,0,8" DisplayMemberPath="Title"
+              AutomationProperties.Name="Legal document" SelectionChanged="ChangeDocument" />
+    <TextBox x:Name="LegalText" Grid.Row="2" IsReadOnly="True" IsReadOnlyCaretVisible="True"
+             TextWrapping="Wrap" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled"
+             VerticalContentAlignment="Top" AutomationProperties.Name="Legal document text" />
+    <Button x:Name="CloseLicencesButton" Grid.Row="3" Margin="0,8,0,0" Content="_Close" IsCancel="True"
+            HorizontalAlignment="Right" />
+  </Grid>
+</Window>

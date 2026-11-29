@@ -132,7 +132,8 @@ public static class RecipientGuideRenderer
             : content.Software.OrderBy(item => item.Capability).Select(item => DescribeSoftware(item, content.SyntheticExample)).ToArray();
         var support = contact is null ? "Ask the workshop that prepared your computer for its support contact."
             : $"Support contact {contact}.";
-        var details = organization is null ? new[] { support } : [organization, support];
+        const string freeUse = "ThirdLife is free to use without registration. Open About / Licences in ThirdLife to read the terms offline.";
+        var details = organization is null ? new[] { support, freeUse } : [organization, support, freeUse];
 
         return
         [

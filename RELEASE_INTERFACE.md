@@ -15,8 +15,9 @@ Stable release and Team B/B1 exit are decided at `TL-0710`.
 | --- | --- |
 | Product family and name | ThirdLife / ThirdLife Setup Core |
 | Team | Team B / B1 |
-| Private MSI registration | **ThirdLife Setup Core (Private Preview)**, manufacturer field **ThirdLife**, version `0.3.8` |
-| Private ZIP metadata | `0.3.8-dev` |
+| Official publisher and application licence | Janne Vuorela · ThirdLife Free Use Licence 1.0. Read the complete terms and notices offline under **About / Licences** in current builds. [Licensing scope](legal/LICENSING-SCOPE.txt) |
+| Private MSI registration at the historical source below | **ThirdLife Setup Core (Private Preview)**, manufacturer field **ThirdLife**, version `0.3.8`. Current private builds label the manufacturer **Janne Vuorela**. |
+| Private ZIP metadata | `0.3.9-dev` for the licensing cutover. The earlier private ZIP used `0.3.8-dev`. |
 | Product scope | Windows 11 client on native x64. Windows 10, Windows Server, x86 and Arm64, including x64 emulation on Arm64, fall outside that scope. |
 | Private MSI admission | Windows 11 client build 26300 on native x64. |
 | Observed MSI coverage | ThirdLife-W11, Windows 11 Pro 26H2 build 26300.9974, under a standard-user profile. |
@@ -32,7 +33,12 @@ Stable edition, build and servicing coverage remain pending.
 
 ## 2. Exact private artifact and integrity
 
-The private package pair comes from source
+The private licensing cutover uses the `0.3.9-dev` ZIP and MSI `0.3.9`.
+Its exact source, artifact hashes, offline About / Licences and installed
+legal-file repair and removal are recorded with TL-0711.
+[Private licensing candidate](artifacts/evidence/TL-0711/report.md)
+
+The previously qualified private package pair below comes from source
 `11d2b792fbaefd23ebd374e4e67d1cd2777f50d2`. Both are unsigned development
 artifacts. Obtain the approved restricted copies and keep the package
 receipts and SBOM with them. Compare each SHA-256 with the matching reviewed
@@ -276,7 +282,8 @@ guarantees are outside the claim scope.
 
 | Field | Core 1.0 stable disposition |
 | --- | --- |
-| Application ID, exact version, publisher and product licence | Draft placeholder pending release decision. |
+| Publisher and product licence | Janne Vuorela · ThirdLife Free Use Licence 1.0 for original first-party material. [Application licence](LICENSE.txt) · [TRACE and third-party scope](legal/LICENSING-SCOPE.txt) |
+| Application ID and exact release version | Draft placeholder pending exact candidate qualification and freeze. |
 | Artifact names, sizes, hashes, verification method, delivery route and immutable tag | Draft placeholder pending exact candidate qualification and freeze. |
 | Source revision, dependency-lock digest, third-party notices and SBOM digest | Draft placeholder pending the frozen version. |
 | Installed lifecycle, qualified Windows coverage and black-box evidence | Pending the exact candidate and TL-0704/TL-0707 qualification. |

@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+import base64
 import csv
 import hashlib
 import json
@@ -78,20 +79,6 @@ def repository_copy() -> Iterator[Path]:
     with tempfile.TemporaryDirectory() as temporary_directory:
         root = Path(temporary_directory) / "repository"
         shutil.copytree(REPOSITORY_ROOT, root, ignore=_copy_ignore)
-        # Most mutation tests exercise dependency discovery independently of
-        # the real repository's Git-bound human approval.  Reset only the
-        # copied review table to its canonical pending state; approval-specific
-        # tests create their own temporary Git history and exact binding.
-        for field, value in {
-            "Review status": "Pending",
-            "Reviewer": "Not recorded",
-            "Role": "Not recorded",
-            "Review date": "Not recorded",
-            "Result": "Not recorded",
-            "Reviewed commit": "Not recorded",
-            "Matrix SHA-256": "Not recorded",
-        }.items():
-            replace_review_value(root, field, value)
         yield root
 
 
@@ -258,7 +245,7 @@ class CurrentInventoryTests(SupplyChainTestCase):
         result = supply_chain.validate_supply_chain(REPOSITORY_ROOT)
 
         self.assertTrue(result.ok, "\n".join(result.errors))
-        self.assertEqual(result.approval_state, "pending")
+        self.assertEqual(result.policy_state, "policy-established")
         self.assertRegex(result.lock_digest, r"\A[0-9a-f]{64}\Z")
         self.assertRegex(result.matrix_digest, r"\A[0-9a-f]{64}\Z")
         self.assertTrue(result.dependency_graph)
@@ -295,7 +282,7 @@ class CurrentInventoryTests(SupplyChainTestCase):
         workshop_component = by_identity[("catalog-application", "generic.plain-text-editor")]
         self.assertEqual(workshop_component.version, "8.9.9.1")
         self.assertEqual(workshop_component.declared_license, "GPL-3.0-or-later")
-        self.assertEqual(workshop_component.distribution_plan, "not-shipped")
+        self.assertEqual(workshop_component.distribution_plan, "separate-vendor-download")
         self.assertEqual(workshop_component.integrity_algorithm, "sha256")
         self.assertEqual(workshop_component.integrity_value,
                          "e3b0607a092ce2604fbdac027db2c94915995e8e568ebd226f8c5493c2f61a80")
@@ -367,12 +354,8 @@ class CurrentInventoryTests(SupplyChainTestCase):
                 self.assertEqual(component.scope, "runtime")
                 self.assertEqual(component.integrity_algorithm, "nuget-content-sha512")
                 self.assertEqual(component.integrity_value, content_hash)
-                self.assertEqual(component.distribution_plan, "not-shipped")
-                self.assertTrue(
-                    component.proposed_redistribution_rights.startswith(
-                        "Proposed withheld"
-                    )
-                )
+                self.assertEqual(component.distribution_plan, "bundled-runtime")
+                self.assertIn("THIRD-PARTY-NOTICES.txt", component.proposed_redistribution_rights)
         self.assertEqual(
             by_identity[("nuget", "SQLitePCLRaw.provider.winsqlite3")].dependencies,
             ("sqlitepclraw.core@2.1.12",),
@@ -388,6 +371,7 @@ class CurrentInventoryTests(SupplyChainTestCase):
         runtime_pack = by_identity[("nuget", supply_chain.BROKER_NATIVE_RUNTIME_PACK)]
         self.assertEqual(runtime_pack.integrity_algorithm, "sha256")
         self.assertEqual(runtime_pack.scope, "build-only")
+        self.assertEqual(runtime_pack.distribution_plan, "incorporated-in-separate-broker")
 
     def test_cyclonedx_is_deterministic_and_ignores_local_state(self) -> None:
         with repository_copy() as root:
@@ -1112,80 +1096,60 @@ class ManifestAndApprovalTests(SupplyChainTestCase):
 
                 self.assert_invalid(root, *expected_terms)
 
-    def test_malformed_and_false_approval_metadata_are_rejected(self) -> None:
-        with self.subTest(case="missing review row"), repository_copy() as root:
-            path = root / "docs" / "supply-chain" / "dependencies.md"
-            text = path.read_text(encoding="utf-8")
-            text, count = re.subn(
-                r"(?m)^\|\s*Reviewer\s*\|[^\r\n]*\r?\n",
-                "",
-                text,
-                count=1,
-            )
-            self.assertEqual(count, 1)
-            path.write_text(text, encoding="utf-8", newline="\n")
-            self.assert_invalid(root, "reviewer")
-
-        with self.subTest(case="approval with placeholders"), repository_copy() as root:
-            replace_review_value(root, "Review status", "Approved")
-            self.assert_invalid(root, "approved")
-
-        with self.subTest(case="approval bound to wrong matrix"), repository_copy() as root:
-            baseline = supply_chain.validate_supply_chain(root)
-            self.assertTrue(baseline.ok, "\n".join(baseline.errors))
-            approved_values = {
-                "Review status": "Approved",
-                "Reviewer": "Janne Vuorela",
-                "Role": "Principal Software Architect & Sole Project Owner",
-                "Review date": "2026-08-21",
-                "Result": "Approved without conditions",
-                "Reviewed commit": "a" * 40,
-                "Matrix SHA-256": "0" * 64,
-            }
-            for field, value in approved_values.items():
-                replace_review_value(root, field, value)
-            self.assertNotEqual(approved_values["Matrix SHA-256"], baseline.matrix_digest)
-            self.assert_invalid(root, "matrix sha-256", "does not match")
-
-    def test_approved_review_binds_exact_committed_matrix(self) -> None:
+    def test_owner_authority_is_distinct_from_technical_review(self) -> None:
         with repository_copy() as root:
-            reviewed_commit = initialize_git_repository(root)
+            replace_review_value(root, "Technical verification", "Janne Vuorela approved future bytes")
+            self.assert_invalid(root, "owner policy authority", "separate technical evidence")
+
+    def test_runtime_distribution_requires_acceptable_scope_and_notices(self) -> None:
+        def omit_notice(rows: list[dict[str, str]]) -> None:
+            row = next(row for row in rows if row["scope"] == "runtime")
+            row["provenance_reference"] = row["provenance_reference"].replace(
+                "; legal/THIRD-PARTY-NOTICES.txt", ""
+            )
+
+        def mark_test_as_runtime(rows: list[dict[str, str]]) -> None:
+            row = next(row for row in rows if row["scope"] == "test-only")
+            row["distribution_plan"] = "bundled-runtime"
+
+        self.mutate_matrix(omit_notice, "bundled runtime requires a recorded notice")
+        self.mutate_matrix(mark_test_as_runtime, "incompatible with component scope")
+
+    def test_legal_inputs_bind_product_licence_trace_scope_and_source_revision(self) -> None:
+        with repository_copy() as root:
+            revision = initialize_git_repository(root)
             baseline = supply_chain.validate_supply_chain(root)
-            self.assertTrue(baseline.ok, "\n".join(baseline.errors))
-            approved_values = {
-                "Review status": "Approved",
-                "Reviewer": "Janne Vuorela",
-                "Role": "Principal Software Architect & Sole Project Owner",
-                "Review date": "2026-08-21",
-                "Result": "Approved without conditions",
-                "Reviewed commit": reviewed_commit,
-                "Matrix SHA-256": baseline.matrix_digest,
-            }
-            for field, value in approved_values.items():
-                replace_review_value(root, field, value)
-            commit_paths(
-                root,
-                "Record exact human licence and rights approval",
-                "docs/supply-chain/dependencies.md",
+            self.assertTrue(baseline.ok, baseline.errors)
+            bom = supply_chain.build_cyclonedx(baseline, source_revision=revision)
+            product = bom["metadata"]["component"]
+            self.assertEqual(product["publisher"], "Janne Vuorela")
+            licence = product["licenses"][0]["license"]
+            self.assertEqual(licence["name"], "ThirdLife Free Use Licence 1.0")
+            license_path = root / supply_chain.PRODUCT_LICENSE_PATH
+            self.assertEqual(base64.b64decode(licence["text"]["content"]), license_path.read_bytes())
+            product_properties = {item["name"]: item["value"] for item in product["properties"]}
+            self.assertEqual(
+                product_properties["thirdlife:trace:asset-schedule"],
+                "legal/TRACE-ASSET-SCHEDULE.json",
             )
 
-            approved = supply_chain.validate_supply_chain(root)
-            self.assertTrue(approved.ok, "\n".join(approved.errors))
-            self.assertEqual(approved.approval_state, "approved")
+            notice = root / "legal/THIRD-PARTY-NOTICES.txt"
+            with notice.open("ab") as stream:
+                stream.write(b"\nNotice change for provenance regression.\n")
+            updated = supply_chain.validate_supply_chain(root)
+            self.assertTrue(updated.ok, updated.errors)
+            self.assertNotEqual(updated.lock_digest, baseline.lock_digest)
+            self.assertNotEqual(updated.legal_digest, baseline.legal_digest)
+            with self.assertRaisesRegex(ValueError, r"governed input is dirty.*THIRD-PARTY-NOTICES"):
+                supply_chain.build_cyclonedx(updated, source_revision=revision)
 
-            rows = read_matrix(root)
-            rows[0]["limitations"] += " Materially changed after approval."
-            write_matrix(root, rows)
-            commit_paths(
-                root,
-                "Change the matrix after its recorded approval",
-                "docs/supply-chain/license-matrix.csv",
-            )
-
-            stale = supply_chain.validate_supply_chain(root)
-            self.assertFalse(stale.ok)
-            self.assertEqual(stale.approval_state, "invalid")
-            self.assertIn("current matrix", error_text(stale))
+            run_git(root, "checkout", "--", "legal/THIRD-PARTY-NOTICES.txt")
+            trace_terms = root / "legal/TRACE-RIGHTS-AND-USE-TERMS-v1.1.txt"
+            trace_terms.write_bytes(trace_terms.read_bytes().replace(b"\n", b"\r\n"))
+            rewritten = supply_chain.validate_supply_chain(root)
+            self.assertTrue(rewritten.ok, rewritten.errors)
+            with self.assertRaisesRegex(ValueError, r"governed input is dirty.*TRACE-RIGHTS"):
+                supply_chain.build_cyclonedx(rewritten, source_revision=revision)
 
 
 if __name__ == "__main__":

@@ -1,0 +1,83 @@
+TRACE RIGHTS AND USE TERMS
+Version 1.1 — 29 November 2026
+TRACE owner and licensor: Janne Vuorela
+
+Ownership
+
+TRACE is Janne Vuorela's design system. Janne Vuorela retains the rights he holds in TRACE and reserves all rights not expressly granted by these terms or another applicable licence. These terms grant permissions to use the covered materials; they do not transfer ownership of those rights. Third-party rights and permissions already granted under earlier licences remain unaffected.
+
+Copyright © 2026 Janne Vuorela in the protected TRACE material owned or controlled by him. Rights reserved subject to these terms, earlier permissions and third-party licences.
+
+Application
+
+These terms apply to the materials and versions identified in the accompanying licensing schedule. They do not replace permissions already granted for earlier versions or third-party material. Those permissions are preserved by clause 2.
+
+1 Scope of the reservation
+
+These terms apply to the protected expressive elements of the TRACE materials identified in the accompanying licensing schedule that are owned or controlled by Janne Vuorela.
+
+The reservation does not extend to ideas, methods, functionality, general visual styles, individual colour values, ordinary spacing or timing values, factual measurements, standard syntax, or other elements not protected by copyright. An independently created implementation of unprotected ideas is outside this reservation. Third-party material and earlier licensed elements are governed by clause 2.
+
+These terms define the copyright permissions offered for the covered elements. Reading this notice, viewing a design or using material under another valid permission does not create an additional contractual promise not to use otherwise lawful material.
+
+2 Earlier permissions and third-party rights
+
+Nothing in these terms withdraws, replaces or restricts permissions previously validly granted under the MIT License or another applicable licence. Previously licensed versions and elements remain usable under those permissions and their conditions, including any rights to copy, modify, redistribute, sublicense or sell them.
+
+Moving, renaming, repackaging, recolouring or adding this notice to previously licensed material does not remove those earlier permissions. Where a later file contains earlier licensed material and new protectable expression, this reservation applies only to new protected expression owned or controlled by Janne Vuorela. Earlier notices and permissions remain applicable to the earlier material.
+
+Third-party fonts, libraries, images, code and other components retain their own terms. These terms do not relicense them or reduce rights granted under MIT, LGPL, MPL, Apache, font licences or other applicable licences. In a conflict, those earlier or third-party permissions prevail for their respective material.
+
+3 Permission for ordinary application use
+
+For covered elements supplied as part of an application distribution authorised by Janne Vuorela, every lawful recipient receives a worldwide, nonexclusive, royalty-free permission to install, run, display and use those elements as part of that application, on any number of devices, for personal, educational, nonprofit and commercial purposes.
+
+This permission includes copies and backups reasonably needed for that use, internal deployment, and private adjustments needed for accessibility or interoperability. It also permits redistribution of an unchanged authorised application distribution with its existing notices, subject to the applicable terms of its other components. It does not grant a right to present a modified or unrelated product as an official release.
+
+No account, registration, email submission, activation, licence key, subscription, payment or connection to a licensing server is required for the permissions in this clause. The corresponding software licence remains applicable to the application code.
+
+4 Documents and illustrative use
+
+These terms claim no rights in a user's input documents, personal information or independently created output. No TRACE attribution, watermark, licence fee or licensing condition is imposed on ordinary PDF or other document output merely because the application processed it. Existing third-party rights in content remain unaffected.
+
+Covered elements may be shown in screenshots, screen recordings and reasonable illustrative excerpts for testing, bug reports, support, accessibility work, teaching, criticism, reviews and truthful reporting about the relevant application or TRACE. These permissions include commercial publications and do not require approval or a favourable opinion. Ordinary cropping, annotation, resizing and redaction for those purposes are permitted. They do not imply sponsorship or endorsement.
+
+Recipients may read, inspect and study the documentation and reference material supplied to them. This permission does not authorise republication of a protected standalone guide, asset library or design-system package in its entirety, unless another applicable permission or law allows it.
+
+5 Uses for which this notice supplies no additional permission
+
+Except as allowed by clauses 2 to 4, a separate permission or applicable law, this notice supplies no copyright permission to extract covered expressive elements for distribution as a standalone asset or design-system product; to reproduce or adapt them in an unrelated application or commercial template; or to publish, sell or sublicense protected standalone materials or adaptations of them.
+
+This limitation applies only to acts that require permission in an existing copyright held or controlled by Janne Vuorela. It does not prohibit lawful use of unprotected elements, independently created material or earlier licensed versions. Commercial use of an authorised application remains permitted without a fee.
+
+6 Identification and branding
+
+These terms do not grant permission to use the TRACE or PaperWorkShell names or identifying logos as the name or branding of an unrelated product, or to represent that a modified product is an official release or is endorsed by Janne Vuorela. This statement reserves only naming, trademark or other rights that actually exist; it is not a representation that a name or logo is registered, cleared or exclusively protected in every jurisdiction.
+
+Truthful identification, necessary attribution, preservation of earlier licence notices, and other uses permitted by applicable law remain allowed. Unchanged authorised distributions may retain their original identifying material. No restriction on lawful criticism, comparison or discussion is intended.
+
+7 Mandatory rights and software component freedoms
+
+Nothing in these terms limits a mandatory statutory exception or other permission that cannot lawfully be restricted. This includes, where their legal conditions are met, necessary backup, observation, study and testing of software, and decompilation necessary for interoperability. Applicable German provisions include sections 69d, 69e and 69g of the Copyright Act.
+
+These terms do not limit LGPL rights to modify or replace the relevant library components, relink where applicable, or reverse engineer the combined work to debug those modifications. They do not impose a blanket ban on reverse engineering or technical inspection.
+
+8 Duration and future changes
+
+Permissions granted by clauses 3 and 4 for lawfully acquired copies continue for the duration of the applicable rights and cannot be converted into a paid, registered or activated permission by a later version of these terms. A later notice does not retrospectively narrow those permissions. Any unavoidable statutory rules remain applicable.
+
+The issuer may specify different terms for genuinely new material prospectively, provided earlier permissions and rights in incorporated material remain intact. For genuinely new material included in future official PaperWorkShell releases, those terms must remain consistent with the PaperWorkShell free use commitment, including royalty-free ordinary application use without registration, activation or paid feature unlocks.
+
+An act outside these permissions is assessed under the applicable law; it does not create a contractual penalty, a new subscription, or a general remote right to disable ordinary application use.
+
+9 Liability and enforcement
+
+These terms concern permission to use identified materials. They introduce no contractual penalty, indemnity obligation, exclusive court clause or blanket exclusion of statutory liability. Applicable law determines remedies, liability and mandatory consumer protection. No claim of infringement is established merely by a matching colour, similar style, file name, copyright notice or licensing-schedule entry.
+
+10 Licensing schedule and further permissions
+
+The accompanying licensing schedule identifies the covered materials and versions, their applicable terms, and retained earlier licences and third-party notices. It defines the material scope of this notice. A file hash identifies a particular version of the material; it is not a legal registration or a determination of ownership.
+
+Recipients may copy and redistribute this notice and the applicable licensing schedule with materials they are permitted to distribute. Required earlier and third-party notices must remain intact.
+
+Additional permissions may be obtained from Janne Vuorela through the current official project contact channel. No additional permission is needed for uses already allowed by these terms, an earlier licence or applicable law.

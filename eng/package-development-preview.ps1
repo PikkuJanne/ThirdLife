@@ -15,7 +15,7 @@ $source = & git -C $repo rev-parse --verify HEAD
 if ($LASTEXITCODE -ne 0 -or $source -cnotmatch '^[0-9a-f]{40}$') { throw 'The source revision could not be identified.' }
 $changes = @(& git -C $repo status --porcelain --untracked-files=no)
 if ($LASTEXITCODE -ne 0 -or $changes.Count -ne 0) { throw 'Use a clean tracked source checkout.' }
-$extraSources = @(& git -C $repo ls-files --others --exclude-standard -- src)
+$extraSources = @(& git -C $repo ls-files --others --exclude-standard -- src legal LICENSE.txt)
 if ($LASTEXITCODE -ne 0 -or $extraSources.Count -ne 0) { throw 'The source directory contains untracked inputs.' }
 
 $project = Join-Path $repo 'src/ThirdLife.UI/ThirdLife.UI.csproj'
@@ -25,6 +25,11 @@ if (Test-Path -LiteralPath $path) { throw 'Choose an unused development preview 
 New-Item -ItemType Directory -Path $path | Out-Null
 $payload = Join-Path $path 'payload'
 
+# Bind the canonical legal inputs from the clean source before producing any payload.
+$sbom = Join-Path $path 'thirdlife-development-preview.cdx.json'
+& (Join-Path $PSScriptRoot 'generate-sbom.ps1') -OutputPath $sbom -SourceRevision $source -ProductVersion $ProductVersion
+$sbomDigest = (Get-FileHash -LiteralPath $sbom -Algorithm SHA256).Hash.ToLowerInvariant()
+
 # Use fresh build intermediates even if this checkout has existing developer outputs.
 $build = Join-Path $path 'build'
 & dotnet restore $project --locked-mode --artifacts-path $build
@@ -32,13 +37,8 @@ if ($LASTEXITCODE -ne 0) { throw 'Locked restore failed.' }
 # A serial build avoids duplicate project instances writing the same output.
 & dotnet publish $project -c Release --no-restore --self-contained false -m:1 `
     -p:BuildInParallel=false -p:UseAppHost=true -p:DebugSymbols=false -p:DebugType=None `
-    "-p:PathMap=$repo=/_/ThirdLife" --artifacts-path $build -o $payload
+    "-p:InformationalVersion=$ProductVersion" "-p:PathMap=$repo=/_/ThirdLife" --artifacts-path $build -o $payload
 if ($LASTEXITCODE -ne 0) { throw 'Development publish failed.' }
-
-$app = Join-Path $payload 'ThirdLife.UI.exe'
-$appBytes = [IO.File]::ReadAllBytes($app)
-$header = [BitConverter]::ToInt32($appBytes, 0x3c)
-if ([BitConverter]::ToUInt16($appBytes, $header + 4) -ne 0x8664) { throw 'The development apphost is not AMD64.' }
 
 [string[]] $entries = @(Get-ChildItem -LiteralPath $payload -File -Recurse | ForEach-Object {
     [IO.Path]::GetRelativePath($payload, $_.FullName).Replace([IO.Path]::DirectorySeparatorChar, [char]'/')
@@ -62,19 +62,12 @@ try {
     } finally { $zip.Dispose() }
 } finally { $stream.Dispose() }
 
-$sbom = Join-Path $path 'thirdlife-development-preview.cdx.json'
-& (Join-Path $PSScriptRoot 'generate-sbom.ps1') -OutputPath $sbom -SourceRevision $source -ProductVersion $ProductVersion
-$receipt = [ordered]@{
-    classification = 'private_unsigned_development'
-    source = $source
-    archive = [IO.Path]::GetFileName($archive)
-    archive_sha256 = (Get-FileHash -LiteralPath $archive -Algorithm SHA256).Hash.ToLowerInvariant()
-    archive_bytes = (Get-Item -LiteralPath $archive).Length
-    apphost = [IO.Path]::GetFileName($app)
-    apphost_sha256 = (Get-FileHash -LiteralPath $app -Algorithm SHA256).Hash.ToLowerInvariant()
-    sbom = [IO.Path]::GetFileName($sbom)
-    sbom_sha256 = (Get-FileHash -LiteralPath $sbom -Algorithm SHA256).Hash.ToLowerInvariant()
-    entries = $entries
+$archiveDigest = (Get-FileHash -LiteralPath $archive -Algorithm SHA256).Hash.ToLowerInvariant()
+$python = Join-Path $repo '.venv/Scripts/python.exe'
+if (-not (Test-Path -LiteralPath $python -PathType Leaf)) {
+    $python = (Get-Command python -ErrorAction Stop).Source
 }
-$receipt | ConvertTo-Json -Depth 3 | Set-Content -LiteralPath (Join-Path $path 'development-package-manifest.json') -Encoding utf8
-$receipt | ConvertTo-Json -Depth 3
+$verifier = Join-Path $repo 'tools/verify_development_package.py'
+& $python $verifier $path --source $source --archive-sha256 $archiveDigest --sbom-sha256 $sbomDigest --write-receipt
+if ($LASTEXITCODE -ne 0) { throw 'Development payload verification failed.' }
+Get-Content -LiteralPath (Join-Path $path 'development-package-manifest.json') -Raw

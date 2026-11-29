@@ -57,6 +57,11 @@ docs/adr/
 
 Keep automated results, actual observations, unavailable behavior, reported defects and decisions distinct. Reuse unchanged relevant evidence with its provenance. Codex owns preparation, technical verification, diagnosis, repair and cleanup. Actual authority for an action remains a prerequisite for that action. Prepare candidates before decisions where safe, with zero routine owner QA or technical sign-off.
 
+For licensing, cite the [standing owner policy](DECISIONS.md#d-077) and record
+Codex's separate verification of the exact source, matrix, legal inputs and
+distribution. Resolve compatible notice and attribution obligations within
+engineering authority. A missing right holds the affected distribution.
+
 A rejected cleanup leaves the denied operation stopped. Keep the verified location and stated rejection reason in the local execution record, exclude the residue from the checkpoint, and use a separate output location where needed and permitted. Escalate the affected operation only if retained residue causes a demonstrated problem that permitted alternatives cannot resolve.
 
 Routine reports and checkpoints are progress updates. Handoff when the authorized outcome is complete, the owner asks to stop, or no meaningful permitted work remains after checking the live graph and reasonable alternatives.

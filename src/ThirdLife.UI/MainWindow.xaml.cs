@@ -99,6 +99,12 @@ public partial class MainWindow : Window
         AuditView.FocusJobs();
     }
 
+    private void ShowAboutLicences(object sender, RoutedEventArgs e)
+    {
+        _ = new AboutLicencesWindow(this).ShowDialog();
+        AboutLicencesButton.Focus();
+    }
+
     private void ShowJobs()
     {
         StageList.SelectedItem = null;

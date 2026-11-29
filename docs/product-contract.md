@@ -11,6 +11,17 @@ This contract defines the product outcomes, scope, invariants and engineering au
 
 The primary operator is a volunteer or staff refurbisher. A present recipient participates only in explicitly recipient-controlled setup. Where a supported workflow permits an authorized organization to act, its authority and recovery ownership must be explicit. Personal choices stay with the recipient.
 
+Janne Vuorela is the official publisher and licensor of the ThirdLife and TRACE
+rights he holds. Current and future official releases under his control are
+free for personal, educational, nonprofit, public-sector and commercial use.
+ThirdLife requires no registration, account, activation, key, paid unlock,
+licence expiry, licence server or launch acceptance. Its offline **About /
+Licences** view exposes the full local terms and notices. The application
+licence permits private builds and changes, organisational deployment and
+unchanged-copy handover under its terms. TRACE terms, earlier valid grants,
+third-party rights and Windows licensing retain their separate scope.
+[Licensing scope](../legal/LICENSING-SCOPE.txt) · [Owner decision](../DECISIONS.md#d-077)
+
 Windows 11 client on native x64 is the only supported application host and target for new live assessment, preparation, remediation and handover. Application entry points check structured Windows version, client product type, recognized build and native architecture before live work. Uncertain identity fails closed. Preparation additionally requires current reviewed servicing and policy evidence. Stale servicing evidence can leave prior records accessible without permitting preparation. Existing records remain readable with their original platform observations, policy provenance and decisions.
 
 ## Required workflow

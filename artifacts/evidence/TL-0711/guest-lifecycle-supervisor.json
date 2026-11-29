@@ -1,0 +1,14 @@
+{
+  "result": "passed",
+  "stage": "complete",
+  "task_still_active": false,
+  "task_result": 0,
+  "task_removed": true,
+  "account_removed": true,
+  "account_disabled_for_reconciliation": null,
+  "worker_sha256": "09135cb39cdd0a09350d5d36d3e3967b104802bea67a830f2210658f6441a3b7",
+  "reference_store_unchanged": true,
+  "secondary_logon_restored": true,
+  "error_type": null,
+  "error_category": null
+}

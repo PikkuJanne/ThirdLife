@@ -1174,7 +1174,7 @@ def validate_supply_chain_contract(
             (ROOT / "TASKS.yaml").read_text(encoding="utf-8")
         )
     except (OSError, yaml.YAMLError) as exc:
-        validation.error(f"TASKS.yaml: cannot inspect TL-0006 approval state: {exc}")
+        validation.error(f"TASKS.yaml: cannot inspect TL-0006 historical evidence: {exc}")
         return result
     tasks = task_document.get("tasks") if isinstance(task_document, dict) else None
     task = next(
@@ -1230,23 +1230,14 @@ def validate_supply_chain_contract(
         validation.error(
             "TL-0006 licence/rights approval evidence must bind an exact matrix SHA-256"
         )
-    if result.approval_state == "approved":
-        if not current_approval_evidence:
-            validation.error(
-                "TL-0006 approved review evidence must bind named human licence/rights approval to the current matrix digest"
-            )
-    elif current_approval_evidence:
+    if current_approval_evidence:
         validation.error(
-            "TL-0006 evidence cannot claim licence/rights approval for the current matrix while the governed review is Pending"
+            "TL-0006 historical records cannot represent owner policy as personal approval of the current matrix"
         )
 
-    if (
-        task.get("status") == "done"
-        and result.approval_state != "approved"
-        and not historical_approval_evidence
-    ):
+    if task.get("status") == "done" and not historical_approval_evidence:
         validation.error(
-            "TL-0006 done with a Pending current matrix requires prior named human licence/rights approval bound to an earlier matrix digest"
+            "TL-0006 done requires its preserved named historical review bound to an earlier matrix digest"
         )
     return result
 
@@ -1298,7 +1289,7 @@ def validate() -> int:
         "OK: repository controls valid; "
         f"{len(project_paths)} projects, {len(project_paths)} lock files, "
         f"{len(supply_chain_result.inventory)} governed supply-chain components, "
-        f"licence review {supply_chain_result.approval_state}; "
+        f"licence policy {supply_chain_result.policy_state}; "
         "central packages and optional Windows workflow configuration verified"
     )
     return 0
